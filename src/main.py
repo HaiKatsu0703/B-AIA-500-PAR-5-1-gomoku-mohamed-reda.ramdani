@@ -21,6 +21,7 @@ def main():
     #        break;
     #    elif inp[0] == "TURN":
     #        print("TURN", flush=True)
+    return 0
 
 
 if (__name__ == "__main__"):
