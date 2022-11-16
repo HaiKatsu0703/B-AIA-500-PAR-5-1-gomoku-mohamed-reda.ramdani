@@ -1,0 +1,1 @@
+rm -rf build/ dist/ main.spec pbrain-gomoku-ai.exe
