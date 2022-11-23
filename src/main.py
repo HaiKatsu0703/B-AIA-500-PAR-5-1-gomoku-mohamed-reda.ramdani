@@ -6,38 +6,53 @@
 ## main
 ##
 
-def move(len_w, len_h):
+import random
+from Map import *
+
+def move(mp):
     string = ""
-    coord_x = 10
-    coord_y = 10
-    string = str(coord_x) + "," + str(coord_y)
+    x = 0
+    y = 0
+
+    while 1:
+        x = random.randint(1, 19)
+        y = random.randint(1, 19)
+        if mp.check_empty(x, y) == 0:
+            break;
+    mp.add_entity(2, x, y)
+    string = str(x) + "," + str(y)
     return string
 
 
 def main():
-    len_w = 20
-    len_l = 20
     turn = ""
-     
+    mp = Game_Map()
+    mp.create_map(20)
+
     while True:
         try:
             inp = input().split()
         except ValueError:
             print("unsupported size or other error")
             continue
-
         if inp[0] == "START":
             print("OK", flush=True)
         elif inp[0] == "END":
             print("END", flush=True)
             break
         elif inp[0] == "TURN":
-            #turn = move(len_w, len_h)
-            # Joue bien la première position lorsque c'est en dure
-            print("10,10", flush=True)
+            mp.add_entity(1, int(inp[1].split(',')[0]), int(inp[1].split(',')[1]))
+            turn = move(mp)
+            print(turn, flush=True)
         elif inp[0] == "BEGIN":
-            #turn = move(len_w, len_h)
-            print("10,10", flush=True)
+            turn = move(mp)
+            print(turn, flush=True)
+        elif inp[0] == "ABOUT":
+            print("name = 'RatBot', version = '1.0', author = 'The R.A.T', country = 'Listenbourg'", flush=True)
+        elif inp[0] == "MAP":
+            mp.print_map()
+        #else:
+        #    print("UNKNOWN", flush=True)
     return 0
 
 
