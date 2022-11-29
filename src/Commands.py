@@ -39,7 +39,7 @@ class Command_handler:
     def Begin_command(self, argv):
         self.algo.move(self.mp)
     
-    def About_command(self):
+    def About_command(self, argv):
         print("name = 'RatBot', version = '1.0', author = 'The R.A.T', country = 'Listenbourg'", flush=True)
     
     def Board_command(self, argv):
