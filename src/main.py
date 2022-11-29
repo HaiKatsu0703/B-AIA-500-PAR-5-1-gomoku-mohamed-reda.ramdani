@@ -8,6 +8,7 @@
 
 import random
 from Map import *
+from Commands import *
 
 def test_1(mp):
     last_x = mp.log_action[len(mp.log_action) - 1][2]
@@ -34,8 +35,7 @@ def move(mp):
     return string
 
 def main():
-    turn = ""
-    mp = Game_Map()
+    cm = Command_handler()
 
     while True:
         try:
@@ -43,32 +43,15 @@ def main():
         except ValueError:
             print("unsupported size or other error")
             continue
-
-        if inp[0] == "START":
-            if len(inp) > 1 and (int(inp[1]) >= 5 and int(inp[1]) <= 20):
-                mp.create_map(int(inp[1]))
-            elif len(inp) == 1:
-                mp.create_map(20)
-            print("OK", flush=True)
-
-        elif inp[0] == "END":
-            print("END", flush=True)
-            break
-        elif inp[0] == "TURN":
-            mp.add_entity(1, int(inp[1].split(',')[0]), int(inp[1].split(',')[1]))
-            turn = move(mp)
-            print(turn, flush=True)
-        elif inp[0] == "BEGIN":
-            turn = move(mp)
-            print(turn, flush=True)
-        elif inp[0] == "ABOUT":
-            print("name = 'RatBot', version = '1.0', author = 'The R.A.T', country = 'Listenbourg'", flush=True)
-        elif inp[0] == "MAP":
-            mp.print_map()
-        elif inp[0] == "BOARD":
-            print_board(mp)
-        #else:
-        #    print("UNKNOWN", flush=True)
+        
+        try:
+            if (inp[0].strip() == "END"):
+                print("End", flush=True)
+                break;
+            print(inp[0].strip())
+            cm.commands[inp[0].strip()](inp)
+        except KeyError:
+            print("UNKNOWN", flush=True)
     return 0
 
 
