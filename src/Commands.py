@@ -33,8 +33,14 @@ class Command_handler:
         print("Size must be between 5 and 20", flush=True)
     
     def Turn_command(self, argv):
-        self.mp.add_entity(1, int(argv[1].split(',')[0]), int(argv[1].split(',')[1]))
-        self.algo.move(self.mp)
+        x = int(argv[1].split(',')[0])
+        y = int(argv[1].split(',')[1])
+    
+        if self.mp.check_empty(x, y) == 0:
+            self.mp.add_entity(1, int(argv[1].split(',')[0]), int(argv[1].split(',')[1]))
+            self.algo.move(self.mp)
+        else:
+            print("Already played on this position")
 
     def Begin_command(self, argv):
         self.algo.move(self.mp)
