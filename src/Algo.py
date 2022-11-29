@@ -17,11 +17,11 @@ class Algo:
         x = 0
         y = 0
         while 1:
-            x = random.randint(1, mp.map_size)
-            y = random.randint(1, mp.map_size)
+            x = random.randint(1, mp.map_size - 1)
+            y = random.randint(1, mp.map_size - 1)
             if mp.check_empty(x, y) == 0:
                 break;
-        print("IA MOVE=", x, y)
+        #print("IA MOVE=", x, y)
         mp.add_entity(2, x, y)
         string = str(x) + "," + str(y)
         print(string, flush=True)
