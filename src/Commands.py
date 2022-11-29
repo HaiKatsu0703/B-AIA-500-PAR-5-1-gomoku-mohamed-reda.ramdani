@@ -6,30 +6,46 @@
 ##
 
 from Map import *
+from Algo import *
 
 class Command_handler:
     def __init__(self):
-        self.commands = []
-        mp = Game_Map()
-        mp.create_map(20)
-    
-    
-    def Start_command(self):
-        print("OK", flush=True)
-        
-    def End_command(self):
-        print("End", flush=True)
-        return 1
-    
-    def Turn_command(self, inp):
-        self.mp.add_entity(1, int(inp[1].split(',')[0]), int(inp[1].split(',')[1]))
+        self.mp = Game_Map()
+        self.algo = Algo()
+        self.commands = {
+            "START": self.Start_command,
+            "TURN": self.Turn_command,
+            "BEGIN": self.Begin_command,
+            "ABOUT": self.About_command,
+            "BOARD": self.Board_command,
+            "MAP": self.Map_command,
+        }
 
-        
-    def Begin_command(self, string):
-        print(string, flush=True)
+    def Start_command(self, argv):
+        if len(argv) > 1 and (int(argv[1]) >= 5 and int(argv[1]) <= 20):
+            self.mp.create_map(int(argv[1]))
+            print("OK", flush=True)
+            return
+        elif len(argv) == 1:
+            self.mp.create_map(20)
+            print("OK", flush=True)
+            return
+        print("Size must be between 5 and 20", flush=True)
+    
+    def Turn_command(self, argv):
+        self.mp.add_entity(1, int(argv[1].split(',')[0]), int(argv[1].split(',')[1]))
+        self.algo.move(self.mp)
+
+    def Begin_command(self, argv):
+        self.algo.move(self.mp)
     
     def About_command(self):
         print("name = 'RatBot', version = '1.0', author = 'The R.A.T', country = 'Listenbourg'", flush=True)
     
-    def Map_command(self):
-        pass
+    def Board_command(self, argv):
+        for i in range (len(self.mp.log_actions)):
+            print(str(self.mp.log_actions[i][1]) + "," + str(self.mp.log_actions[i][2]) + "," + str(self.mp.log_actions[i][0]))
+        print("DONE")
+    
+    def Map_command(self, argv):
+        self.mp.print_map()
