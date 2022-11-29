@@ -9,6 +9,10 @@
 import random
 from Map import *
 
+def test_1(mp):
+    last_x = mp.log_action[len(mp.log_action) - 1][2]
+    last_y = mp.log_action[len(mp.log_action) - 1][2]
+
 def move(mp):
     string = ""
     x = 0
@@ -38,6 +42,7 @@ def main():
         if inp[0] == "START":
             print("OK", flush=True)
         elif inp[0] == "END":
+            print("OK", flush=True)
             print("END", flush=True)
             break
         elif inp[0] == "TURN":
