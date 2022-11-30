@@ -40,7 +40,7 @@ class Command_handler:
             self.mp.add_entity(1, int(argv[1].split(',')[0]), int(argv[1].split(',')[1]))
             self.algo.move(self.mp)
         else:
-            print("Already played on this position")
+            print("Already played on this position", flush=True)
 
     def Begin_command(self, argv):
         self.algo.move(self.mp)
@@ -50,8 +50,8 @@ class Command_handler:
     
     def Board_command(self, argv):
         for i in range (len(self.mp.log_actions)):
-            print(str(self.mp.log_actions[i][1]) + "," + str(self.mp.log_actions[i][2]) + "," + str(self.mp.log_actions[i][0]))
-        print("DONE")
+            print(str(self.mp.log_actions[i][1]) + "," + str(self.mp.log_actions[i][2]) + "," + str(self.mp.log_actions[i][0]), flush=True)
+        print("DONE", flush=True)
     
     def Map_command(self, argv):
         self.mp.print_map()

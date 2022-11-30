@@ -76,4 +76,4 @@ class Game_Map():
             self.max_pos[1] = pos_y
 
     def print_boudaries(self):
-        print(self.min_pos, self.max_pos)
+        print(self.min_pos, self.max_pos, flush=True)
