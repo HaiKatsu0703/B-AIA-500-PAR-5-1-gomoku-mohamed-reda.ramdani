@@ -40,10 +40,10 @@ def main():
     while True:
         try:
             inp = input().split()
-        except ValueError:
-            print("unsupported size or other error")
-            continue
-        
+        except EOFError:
+            break
+        except KeyboardInterrupt:
+            break
         try:
             if (inp[0].strip() == "END"):
                 print("End", flush=True)
