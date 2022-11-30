@@ -7,6 +7,7 @@
 ##
 
 from Map import *
+from Commands import *
 
 def test_1(mp):
     last_x = mp.log_actions[len(mp.log_actions) - 1][1]
@@ -59,31 +60,27 @@ def test_1(mp):
         
 
 def main():
-    mp = Game_Map()
-    mp.create_map(20)
-    
-    mp.add_entity(1, 10, 9)
-    
-    mp.add_entity(1, 12, 10)
-    
-    mp.add_entity(1, 10, 11)
-    mp.add_entity(1, 10, 13)
-    
-    mp.add_entity(1, 9, 10)
-    mp.add_entity(1, 8, 10)
-    mp.add_entity(1, 7, 10)
-    mp.add_entity(1, 10, 10)
-    
-
-    #mp.add_entity(1, 12, 1)
-    #mp.add_entity(1, 12, 1)
-            
-    #mp.print_boudaries()
-    test_1(mp)
-    mp.print_map()
-    #mp.check_work_boundaries()
-    #mp.print_log()
+    #mp = Game_Map()
+    #mp.create_map(20)
     #
+    #mp.add_entity(1, 10, 9)
+    #
+    #mp.add_entity(1, 12, 10)
+    #
+    #mp.add_entity(1, 10, 11)
+    #mp.add_entity(1, 10, 13)
+    #
+    #mp.add_entity(1, 9, 10)
+    #mp.add_entity(1, 8, 10)
+    #mp.add_entity(1, 7, 10)
+    #mp.add_entity(1, 10, 10)
+    cm = Command_handler()
+    
+    try:
+        #cm.commands["START"]("6")
+        cm.commands["TURN"]([["TURN"]["10,10"]])
+    except:
+        print("NON")
     
     return 0
 
