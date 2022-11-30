@@ -10,6 +10,8 @@ class Game_Map():
         self.map = []
         self.map_size = 0
         self.log_actions = []
+        self.min_pos = []
+        self.max_pos = []
     
     def create_map(self, size):
         line = []
@@ -27,6 +29,7 @@ class Game_Map():
         return 0
     
     def add_entity(self, entity, x, y):
+        self.check_work_boundaries(x, y)
         if entity == 1:
             self.map[y][x] = 'X'
             self.add_to_log(1, x, y)
@@ -48,3 +51,29 @@ class Game_Map():
     def print_log(self):
         for i in range (len(self.log_actions)):
             print(self.log_actions[i], flush=True)
+    
+    def put_to_list(self, *argv):
+        lst = []
+        for i in range (len(argv)):
+            lst.append(argv[i])
+        return lst
+    
+    def check_work_boundaries(self, pos_x, pos_y):
+        if len(self.min_pos) == 0:
+            self.min_pos = self.put_to_list(pos_x, pos_y)
+            return
+        if len(self.max_pos) == 0:
+            self.max_pos = self.put_to_list(pos_x, pos_y)
+            return
+        
+        if (pos_x < self.min_pos[0]):
+            self.min_pos[0] = pos_x
+        elif (pos_x > self.max_pos[0]):
+            self.max_pos[0] = pos_x
+        if (pos_y < self.min_pos[1]):
+            self.min_pos[1] = pos_x
+        elif (pos_y > self.max_pos[1]):
+            self.max_pos[1] = pos_y
+
+    def print_boudaries(self):
+        print(self.min_pos, self.max_pos)
