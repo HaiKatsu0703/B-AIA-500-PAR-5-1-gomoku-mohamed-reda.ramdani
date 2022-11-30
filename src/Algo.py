@@ -20,7 +20,7 @@ class Algo:
             x = random.randint(1, mp.map_size - 1)
             y = random.randint(1, mp.map_size - 1)
             if mp.check_empty(x, y) == 0:
-                break;
+                break
         mp.add_entity(2, x, y)
         string = str(x) + "," + str(y)
         print(string, flush=True)

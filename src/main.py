@@ -16,17 +16,16 @@ def main():
     while True:
         try:
             inp = input().split()
+            if (inp[0].strip() == "END"):
+                print("End", flush=True)
+                break
+            cm.commands[inp[0].strip()](inp)
+        except KeyError:
+            print("UNKNOWN", flush=True)
         except EOFError:
             break
         except KeyboardInterrupt:
             break
-        try:
-            if (inp[0].strip() == "END"):
-                print("End", flush=True)
-                break;
-            cm.commands[inp[0].strip()](inp)
-        except KeyError:
-            print("UNKNOWN", flush=True)
     return 0
 
 

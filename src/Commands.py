@@ -36,6 +36,9 @@ class Command_handler:
         x = int(argv[1].split(',')[0])
         y = int(argv[1].split(',')[1])
     
+        if (x > self.mp.map_size or x < 0) or (y > self.mp.map_size or y < 0):
+            print("Position out of boundaries", flush=True)
+            return
         if self.mp.check_empty(x, y) == 0:
             self.mp.add_entity(1, int(argv[1].split(',')[0]), int(argv[1].split(',')[1]))
             self.algo.move(self.mp)
