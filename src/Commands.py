@@ -31,11 +31,11 @@ class Command_handler:
             print("OK", flush=True)
             return
         print("Size must be between 5 and 20", flush=True)
-    
+
     def Turn_command(self, argv):
         x = int(argv[1].split(',')[0])
         y = int(argv[1].split(',')[1])
-    
+
         if self.mp.check_empty(x, y) == 0:
             self.mp.add_entity(1, int(argv[1].split(',')[0]), int(argv[1].split(',')[1]))
             self.algo.move(self.mp)
@@ -44,14 +44,14 @@ class Command_handler:
 
     def Begin_command(self, argv):
         self.algo.move(self.mp)
-    
+
     def About_command(self, argv):
         print("name = 'RatBot', version = '1.0', author = 'The R.A.T', country = 'Listenbourg'", flush=True)
-    
+
     def Board_command(self, argv):
         for i in range (len(self.mp.log_actions)):
             print(str(self.mp.log_actions[i][1]) + "," + str(self.mp.log_actions[i][2]) + "," + str(self.mp.log_actions[i][0]))
         print("DONE")
-    
+
     def Map_command(self, argv):
         self.mp.print_map()
