@@ -393,7 +393,7 @@ class Algo:
         if (len(mp.log_actions) == 0):
             mp.add_entity(1, 10, 10)
             print("10,10", flush=True)
-        elif (len(mp.log_actions) >= 2):
+        elif (len(mp.log_actions) >= 1):
             print("length of map: ", len(mp.log_actions))
             print("log actions: ", mp.log_actions)
             print("log actions length: ", len(mp.log_actions))
