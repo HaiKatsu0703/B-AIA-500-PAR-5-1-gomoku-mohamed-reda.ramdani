@@ -12,7 +12,7 @@ from Map import *
 
 class Algo:
     def __init__(self):
-        test = []
+        self.axe_list = list(range(4))
 
     def get_new_coord_from_direction(self, map_size: int, init_coord: list[int], direction: Direction) -> list[int]:
         next_coord: list[int] = []
@@ -50,6 +50,8 @@ class Algo:
         open_end: int = 0
         row_combo: int = 0
         coord_begin: list[int] = init_coord
+
+        print("coord_begin: ", coord_begin)
 
         try:
             if (direction == Direction.N):
@@ -117,41 +119,93 @@ class Algo:
             open_end = 1
         return ((row_combo, open_end))
 
-    def defense_third_rule(self, mp: Game_Map, coord: list[int]):
-        print("coord: ", coord)
-        north_row = self.get_row_direction_status(mp, coord, Direction.N, "X")
-        ne_row = self.get_row_direction_status(mp, coord, Direction.NE, "X")
-        nw_row = self.get_row_direction_status(mp, coord, Direction.NW, "X")
-        east_row = self.get_row_direction_status(mp, coord, Direction.E, "X")
-        west_row = self.get_row_direction_status(mp, coord, Direction.W, "X")
-        south_row = self.get_row_direction_status(mp, coord, Direction.S, "X")
-        se_row = self.get_row_direction_status(mp, coord, Direction.SE, "X")
-        sw_row = self.get_row_direction_status(mp, coord, Direction.SW, "X")
+    def get_current_state(self, mp: Game_Map, coord: list[int], wanted_char: str):
+        north_row = self.get_row_direction_status(
+            mp, coord, Direction.N, wanted_char)
+        ne_row = self.get_row_direction_status(
+            mp, coord, Direction.NE, wanted_char)
+        nw_row = self.get_row_direction_status(
+            mp, coord, Direction.NW, wanted_char)
+        east_row = self.get_row_direction_status(
+            mp, coord, Direction.E, wanted_char)
+        west_row = self.get_row_direction_status(
+            mp, coord, Direction.W, wanted_char)
+        south_row = self.get_row_direction_status(
+            mp, coord, Direction.S, wanted_char)
+        se_row = self.get_row_direction_status(
+            mp, coord, Direction.SE, wanted_char)
+        sw_row = self.get_row_direction_status(
+            mp, coord, Direction.SW, wanted_char)
 
-        horizontal_row = (east_row[0] + (west_row[0] - 1), east_row[1] + west_row[1])
-        vertical_row = (north_row[0] + (south_row[0] - 1),
-                        north_row[1] + south_row[1])
-        diag_NW_SE_row = (nw_row[0] + (se_row[0] - 1), nw_row[1] + se_row[1])
-        diag_NE_SW_row = (ne_row[0] + (sw_row[0] - 1), ne_row[1] + sw_row[1])
+        self.axe_list[0] = (north_row[0] + (south_row[0] - 1),
+                    north_row[1] + south_row[1], (north_row[0], south_row[0]))
+        self.axe_list[1] = (
+            east_row[0] + (west_row[0] - 1), east_row[1] + west_row[1], (east_row[0], west_row[0]))
+        self.axe_list[2] = (
+            nw_row[0] + (se_row[0] - 1), nw_row[1] + se_row[1], (nw_row[0], se_row[0]))
+        self.axe_list[3] = (
+            ne_row[0] + (sw_row[0] - 1), ne_row[1] + sw_row[1], (ne_row[0], sw_row[0]))
+        print("horizontal_row: ", self.axe_list[0])
+        print("vertical_row: ", self.axe_list[1])
+        print("diag_NW_SE_row: ", self.axe_list[2])
+        print("diag_NE_SW_row: ", self.axe_list[3])
 
-        print("horizontal_row: ", horizontal_row)
-        print("vertical_row: ", vertical_row)
-        print("diag_NW_SE_row: ", diag_NW_SE_row)
-        print("diag_NE_SW_row: ", diag_NE_SW_row)
+    def check_defense_third_rule(self, actual_value: list[int, int]) -> list[int, int]:
+        res_value: int = actual_value
+        res_axe: int = 0
+
+        if (actual_value[0] >= 55):
+            return (actual_value)
+
+        for i in range(len(self.axe_list)):
+            if (self.axe_list[i][0] >= 2 and self.axe_list[i][1] == 2):
+                print("the index is: ", i)
+                res_value = 55 if (self.axe_list[i][0] == 2) else 60
+                res_axe = i
+                if (res_value == 60):
+                    return (res_value, res_axe)
+
+        return (actual_value)
+
+    def defense_third_rule(self, mp: Game_Map, coord: list[int], direction: int):
+        print("defense_third_rule")
+        if (direction == 0):
+            mp.add_entity(
+                1, coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O'))
+        elif (direction == 1):
+            mp.add_entity(
+                1, coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O'), coord[1])
+        elif (direction == 2):
+            se_row = self.get_row_direction_status(
+                mp, coord, Direction.SE, 'O')
+            mp.add_entity(1, coord[0] + se_row, coord[1] + se_row)
+        elif (direction == 3):
+            sw_row = self.get_row_direction_status(
+                mp, coord, Direction.SW, 'O')
+            mp.add_entity(1, coord[0] - sw_row, coord[1] + sw_row)
+        else:
+            raise Exception("The given direction is not valid")
 
     def move(self, mp: Game_Map):
         string = ""
         x = 0
         y = 0
+        atm_value = (0, 0)
         while 1:
             x = random.randint(1, mp.map_size - 1)
             y = random.randint(1, mp.map_size - 1)
             if mp.check_empty(x, y) == 0:
                 break
         # print("IA MOVE=", x, y)
-        print("length of map: ", len(mp.log_actions))
-        self.defense_third_rule(mp, (mp.log_actions[len(
-            mp.log_actions) - 1][1], mp.log_actions[len(mp.log_actions) - 1][2]))
+        if (len(mp.log_actions) == 0):
+            mp.add_entity(1, 10, 10)
+        elif (len(mp.log_actions) >= 2):
+            self.get_current_state(mp, (mp.log_actions[len(
+                mp.log_actions) - 2][1], mp.log_actions[len(mp.log_actions) - 2][2]), "O")
+            atm_value = self.check_defense_third_rule(atm_value)
+            if (atm_value[0] == 55 or atm_value[1] == 60):
+                self.defense_third_rule(mp, (mp.log_actions[len(
+                    mp.log_actions) - 2][1], mp.log_actions[len(mp.log_actions) - 2][2]), atm_value[1])
         mp.add_entity(2, x, y)
         string = str(x) + "," + str(y)
         print(string, flush=True)
