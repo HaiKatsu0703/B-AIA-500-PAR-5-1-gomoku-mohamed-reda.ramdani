@@ -18,6 +18,7 @@ class Command_handler:
             "BEGIN": self.Begin_command,
             "ABOUT": self.About_command,
             "BOARD": self.Board_command,
+            "INFO": self.Info_command,
             "MAP": self.Map_command,
         }
 
@@ -52,6 +53,9 @@ class Command_handler:
         for i in range (len(self.mp.log_actions)):
             print(str(self.mp.log_actions[i][1]) + "," + str(self.mp.log_actions[i][2]) + "," + str(self.mp.log_actions[i][0]))
         print("DONE")
+
+    def Info_command(self, argv):
+        pass
 
     def Map_command(self, argv):
         self.mp.print_map()
