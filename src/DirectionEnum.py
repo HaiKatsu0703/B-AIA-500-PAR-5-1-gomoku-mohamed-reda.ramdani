@@ -10,3 +10,9 @@ class Direction(Enum):
     S = 6,
     SE = 7,
     SW = 8,
+
+class Axe(Enum):
+    HORIZONTAL = 0,
+    VERTICAL = 1,
+    DIAG_NW_SE = 2,
+    DIAG_NE_SW = 3,
