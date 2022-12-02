@@ -16,7 +16,6 @@ class Algo:
 
     def get_new_coord_from_direction(self, map_size: int, init_coord: list[int], direction: Direction) -> list[int]:
         next_coord: list[int] = []
-        test = False
 
         try:
             if (((direction == Direction.NW or direction == Direction.N or direction == Direction.NW) and init_coord[1] == 0)
@@ -138,7 +137,7 @@ class Algo:
             mp, coord, Direction.SW, wanted_char)
 
         self.axe_list[0] = (north_row[0] + (south_row[0] - 1),
-                    north_row[1] + south_row[1], (north_row[0], south_row[0]))
+                            north_row[1] + south_row[1], (north_row[0], south_row[0]))
         self.axe_list[1] = (
             east_row[0] + (west_row[0] - 1), east_row[1] + west_row[1], (east_row[0], west_row[0]))
         self.axe_list[2] = (
@@ -151,10 +150,10 @@ class Algo:
         print("diag_NE_SW_row: ", self.axe_list[3])
 
     def check_defense_third_rule(self, actual_value: list[int, int]) -> list[int, int]:
-        res_value: int = actual_value
+        res_value: int = actual_value[0]
         res_axe: int = 0
 
-        if (actual_value[0] >= 55):
+        if (actual_value[0] > 60):
             return (actual_value)
 
         for i in range(len(self.axe_list)):
@@ -165,7 +164,7 @@ class Algo:
                 if (res_value == 60):
                     return (res_value, res_axe)
 
-        return (actual_value)
+        return (res_value, res_axe)
 
     def defense_third_rule(self, mp: Game_Map, coord: list[int], direction: int):
         print("defense_third_rule")
@@ -186,11 +185,52 @@ class Algo:
         else:
             raise Exception("The given direction is not valid")
 
+    def check_defense_fourth_rule(self, actual_value: list[int, int]) -> list[int, int]:
+        if (actual_value[0] > 50):
+            return (actual_value)
+        for i in range(len(self.axe_list)):
+            if (self.axe_list[i][0] == 3 and self.axe_list[i][1] == 1):
+                print("the index is: ", i)
+                return (50, i)
+        return (actual_value)
+
+    def defense_fourth_rule(self, mp: Game_Map, coord: list[int], direction: int):
+        if (direction == 0):
+            if (self.axe_list[0][2][0] == 1):
+                mp.add_entity(
+                    1, coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O'))
+            elif (self.axe_list[0][2][1] == 1):
+                mp.add_entity(
+                    1, coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.S, 'O'))
+        if (direction == 1):
+            if (self.axe_list[1][2][0] == 1):
+                mp.add_entity(
+                    1, coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O'), coord[1])
+            elif (self.axe_list[1][2][1] == 1):
+                mp.add_entity(
+                    1, coord[0] - self.get_row_direction_status(mp, coord, Direction.E, 'O'), coord[1])
+        if (direction == 2):
+            if (self.axe_list[2][2][0] == 1):
+                mp.add_entity(1, coord[0] - self.get_row_direction_status(mp, coord, Direction.NW, 'O'),
+                              coord[1] - self.get_row_direction_status(mp, coord, Direction.NW, 'O'))
+            elif (self.axe_list[2][2][1] == 1):
+                mp.add_entity(1, coord[0] + self.get_row_direction_status(mp, coord, Direction.SE, 'O'),
+                              coord[1] + self.get_row_direction_status(mp, coord, Direction.SE, 'O'))
+        if (direction == 3):
+            if (self.axe_list[3][2][0] == 1):
+                mp.add_entity(1, coord[0] + self.get_row_direction_status(mp, coord, Direction.NE, 'O'),
+                              coord[1] - self.get_row_direction_status(mp, coord, Direction.NE, 'O'))
+            elif (self.axe_list[3][2][1] == 1):
+                mp.add_entity(1, coord[0] - self.get_row_direction_status(mp, coord, Direction.SW, 'O'),
+                              coord[1] + self.get_row_direction_status(mp, coord, Direction.SW, 'O'))
+        else:
+            raise Exception("The given direction is not valid")
+
     def move(self, mp: Game_Map):
         string = ""
         x = 0
         y = 0
-        atm_value = (0, 0)
+        curr_value = (0, 0)
         while 1:
             x = random.randint(1, mp.map_size - 1)
             y = random.randint(1, mp.map_size - 1)
@@ -200,12 +240,23 @@ class Algo:
         if (len(mp.log_actions) == 0):
             mp.add_entity(1, 10, 10)
         elif (len(mp.log_actions) >= 2):
+            print("length of map: ", len(mp.log_actions))
+            print("log actions: ", mp.log_actions)
+            print("log actions length: ", len(mp.log_actions))
+            print("log actions last: ",
+                  mp.log_actions[len(mp.log_actions) - 2])
             self.get_current_state(mp, (mp.log_actions[len(
                 mp.log_actions) - 2][1], mp.log_actions[len(mp.log_actions) - 2][2]), "O")
-            atm_value = self.check_defense_third_rule(atm_value)
-            if (atm_value[0] == 55 or atm_value[1] == 60):
+
+            curr_value = self.check_defense_third_rule(curr_value)
+            curr_value = self.check_defense_fourth_rule(curr_value)
+
+            if (curr_value[0] == 50):
+                self.defense_fourth_rule(mp, (mp.log_actions[len(
+                    mp.log_actions) - 2][1], mp.log_actions[len(mp.log_actions) - 2][2]), curr_value[1])
+            elif (curr_value[0] == 55 or curr_value[1] == 60):
                 self.defense_third_rule(mp, (mp.log_actions[len(
-                    mp.log_actions) - 2][1], mp.log_actions[len(mp.log_actions) - 2][2]), atm_value[1])
+                    mp.log_actions) - 2][1], mp.log_actions[len(mp.log_actions) - 2][2]), curr_value[1])
         mp.add_entity(2, x, y)
         string = str(x) + "," + str(y)
         print(string, flush=True)
