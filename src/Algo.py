@@ -14,6 +14,42 @@ class Algo:
     def __init__(self):
         self.axe_list = list(range(4))
 
+    def check_perimeter_is_empty(self, mp: Game_Map, coord, range: int) -> bool:
+        north_row = self.get_row_direction_status(
+            mp, coord, Direction.N, "O", " ")
+        if (north_row[0] != 3):
+            return (False)
+        ne_row = self.get_row_direction_status(
+            mp, coord, Direction.NE, "O", " ")
+        if (ne_row[0] != 3):
+            return (False)
+        nw_row = self.get_row_direction_status(
+            mp, coord, Direction.NW, "O", " ")
+        if (nw_row[0] != 3):
+            return (False)
+        east_row = self.get_row_direction_status(
+            mp, coord, Direction.E, "O", " ")
+        if (east_row[0] != 3):
+            return (False)
+        west_row = self.get_row_direction_status(
+            mp, coord, Direction.W, "O", " ")
+        if (west_row[0] != 3):
+            return (False)
+        south_row = self.get_row_direction_status(
+            mp, coord, Direction.S, "O", " ")
+        if (south_row[0] != 3):
+            return (False)
+        se_row = self.get_row_direction_status(
+            mp, coord, Direction.SE, "O", " ")
+        if (se_row[0] != 3):
+            return (False)
+        sw_row = self.get_row_direction_status(
+            mp, coord, Direction.SW, "O", " ")
+        if (sw_row[0] != 3):
+            return (False)
+
+        return (True)
+
     def get_new_coord_from_direction(self, map_size: int, init_coord: list[int], direction: Direction) -> list[int]:
         next_coord: list[int] = []
 
@@ -49,8 +85,6 @@ class Algo:
         open_end: int = 0
         row_combo: int = 0
         coord_begin: list[int] = init_coord
-
-        print("coord_begin: ", coord_begin)
 
         try:
             if (direction == Direction.N):
@@ -118,6 +152,75 @@ class Algo:
             open_end = 1
         return ((row_combo, open_end))
 
+    def get_row_direction_status_two_reference(self, mp: Game_Map, init_coord: list[int], direction: Direction, wanted_char: str, snd_wanted_char: str) -> list[int]:
+        open_end: int = 0
+        row_combo: int = 0
+        coord_begin: list[int] = init_coord
+        try:
+            if (direction == Direction.N):
+                while ((mp.map[coord_begin[1]][coord_begin[0]] == wanted_char or mp.map[coord_begin[1]][coord_begin[0]] == snd_wanted_char) and coord_begin[1] >= 0):
+                    row_combo += 1
+                    if (coord_begin[1] == 0):
+                        break
+                    coord_begin = self.get_new_coord_from_direction(
+                        mp.map_size, coord_begin, direction)
+            elif (direction == Direction.NE):
+                while ((mp.map[coord_begin[1]][coord_begin[0]] == wanted_char or mp.map[coord_begin[1]][coord_begin[0]] == snd_wanted_char) and coord_begin[1] >= 0 and coord_begin[0] <= mp.map_size):
+                    row_combo += 1
+                    if (coord_begin[1] == 0 or coord_begin[0] == mp.map_size):
+                        break
+                    coord_begin = self.get_new_coord_from_direction(
+                        mp.map_size, coord_begin, direction)
+            elif (direction == Direction.NW):
+                while ((mp.map[coord_begin[1]][coord_begin[0]] == wanted_char or mp.map[coord_begin[1]][coord_begin[0]] == snd_wanted_char) and coord_begin[1] >= 0 and coord_begin[0] >= 0):
+                    row_combo += 1
+                    if (coord_begin[1] == 0 or coord_begin[0] == 0):
+                        break
+                    coord_begin = self.get_new_coord_from_direction(
+                        mp.map_size, coord_begin, direction)
+            elif (direction == Direction.E):
+                while ((mp.map[coord_begin[1]][coord_begin[0]] == wanted_char or mp.map[coord_begin[1]][coord_begin[0]] == snd_wanted_char) and coord_begin[0] <= mp.map_size):
+                    row_combo += 1
+                    if (coord_begin[0] == mp.map_size):
+                        break
+                    coord_begin = self.get_new_coord_from_direction(
+                        mp.map_size, coord_begin, direction)
+            elif (direction == Direction.W):
+                while ((mp.map[coord_begin[1]][coord_begin[0]] == wanted_char or mp.map[coord_begin[1]][coord_begin[0]] == snd_wanted_char) and coord_begin[0] >= 0):
+                    row_combo += 1
+                    if (coord_begin[0] == 0):
+                        break
+                    coord_begin = self.get_new_coord_from_direction(
+                        mp.map_size, coord_begin, direction)
+            elif (direction == Direction.S):
+                while ((mp.map[coord_begin[1]][coord_begin[0]] == wanted_char or mp.map[coord_begin[1]][coord_begin[0]] == snd_wanted_char) and coord_begin[1] <= mp.map_size):
+                    row_combo += 1
+                    if (coord_begin[1] == mp.map_size):
+                        break
+                    coord_begin = self.get_new_coord_from_direction(
+                        mp.map_size, coord_begin, direction)
+            elif (direction == Direction.SE):
+                while ((mp.map[coord_begin[1]][coord_begin[0]] == wanted_char or mp.map[coord_begin[1]][coord_begin[0]] == snd_wanted_char) and coord_begin[1] <= mp.map_size and coord_begin[0] <= mp.map_size):
+                    row_combo += 1
+                    if (coord_begin[1] == mp.map_size or coord_begin[0] == mp.map_size):
+                        break
+                    coord_begin = self.get_new_coord_from_direction(
+                        mp.map_size, coord_begin, direction)
+            elif (direction == Direction.SW):
+                while ((mp.map[coord_begin[1]][coord_begin[0]] == wanted_char or mp.map[coord_begin[1]][coord_begin[0]] == snd_wanted_char) and coord_begin[1] <= mp.map_size and coord_begin[0] >= 0):
+                    row_combo += 1
+                    if (coord_begin[1] == mp.map_size or coord_begin[0] == 0):
+                        break
+                    coord_begin = self.get_new_coord_from_direction(
+                        mp.map_size, coord_begin, direction)
+            else:
+                raise Exception("The given direction is not valid")
+        except Exception as error:
+            print(error.args)
+        if (mp.map[coord_begin[1]][coord_begin[0]] == ' '):
+            open_end = 1
+        return ((row_combo, open_end))
+
     def get_current_state(self, mp: Game_Map, coord: list[int], wanted_char: str):
         north_row = self.get_row_direction_status(
             mp, coord, Direction.N, wanted_char)
@@ -167,78 +270,129 @@ class Algo:
         return (res_value, res_axe)
 
     def defense_third_rule(self, mp: Game_Map, coord: list[int], direction: int):
-        print("defense_third_rule")
+        final_coord = (0, 0)
         if (direction == 0):
-            mp.add_entity(
-                1, coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O'))
+            final_coord = (coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O')[0])
         elif (direction == 1):
-            mp.add_entity(
-                1, coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O'), coord[1])
+            final_coord = (coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O')[0], coord[1])
         elif (direction == 2):
             se_row = self.get_row_direction_status(
-                mp, coord, Direction.SE, 'O')
-            mp.add_entity(1, coord[0] + se_row, coord[1] + se_row)
+                mp, coord, Direction.SE, 'O')[0]
+            final_coord = (coord[0] + se_row, coord[1] + se_row)
         elif (direction == 3):
             sw_row = self.get_row_direction_status(
-                mp, coord, Direction.SW, 'O')
-            mp.add_entity(1, coord[0] - sw_row, coord[1] + sw_row)
+                mp, coord, Direction.SW, 'O')[0]
+            final_coord = (coord[0] - sw_row, coord[1] + sw_row)
         else:
             raise Exception("The given direction is not valid")
+        mp.add_entity(1, final_coord[0], final_coord[1])
+        print(str(final_coord[0]) + "," + str(final_coord[1]), flush=True)
 
     def check_defense_fourth_rule(self, actual_value: list[int, int]) -> list[int, int]:
         if (actual_value[0] > 50):
             return (actual_value)
         for i in range(len(self.axe_list)):
             if (self.axe_list[i][0] == 3 and self.axe_list[i][1] == 1):
-                print("the index is: ", i)
                 return (50, i)
         return (actual_value)
 
     def defense_fourth_rule(self, mp: Game_Map, coord: list[int], direction: int):
+        final_coord = (0, 0)
+        tmp_size = 0
+
         if (direction == 0):
             if (self.axe_list[0][2][0] == 1):
-                mp.add_entity(
-                    1, coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O'))
+                final_coord = (
+                    coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O')[0])
             elif (self.axe_list[0][2][1] == 1):
-                mp.add_entity(
-                    1, coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.S, 'O'))
-        if (direction == 1):
+                final_coord = (
+                    coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.S, 'O')[0])
+        elif (direction == 1):
             if (self.axe_list[1][2][0] == 1):
-                mp.add_entity(
-                    1, coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O'), coord[1])
+                final_coord = (
+                    coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O')[0], coord[1])
             elif (self.axe_list[1][2][1] == 1):
-                mp.add_entity(
-                    1, coord[0] - self.get_row_direction_status(mp, coord, Direction.E, 'O'), coord[1])
-        if (direction == 2):
+                final_coord = (
+                    coord[0] - self.get_row_direction_status(mp, coord, Direction.E, 'O')[0], coord[1])
+        elif (direction == 2):
             if (self.axe_list[2][2][0] == 1):
-                mp.add_entity(1, coord[0] - self.get_row_direction_status(mp, coord, Direction.NW, 'O'),
-                              coord[1] - self.get_row_direction_status(mp, coord, Direction.NW, 'O'))
+                tmp_size = self.get_row_direction_status(
+                    mp, coord, Direction.NW, 'O')[0]
+                final_coord = (coord[0] - tmp_size,
+                               coord[1] - tmp_size)
             elif (self.axe_list[2][2][1] == 1):
-                mp.add_entity(1, coord[0] + self.get_row_direction_status(mp, coord, Direction.SE, 'O'),
-                              coord[1] + self.get_row_direction_status(mp, coord, Direction.SE, 'O'))
-        if (direction == 3):
+                tmp_size = self.get_row_direction_status(
+                    mp, coord, Direction.SE, 'O')[0]
+                final_coord = (coord[0] + tmp_size,
+                               coord[1] + tmp_size)
+        elif (direction == 3):
             if (self.axe_list[3][2][0] == 1):
-                mp.add_entity(1, coord[0] + self.get_row_direction_status(mp, coord, Direction.NE, 'O'),
-                              coord[1] - self.get_row_direction_status(mp, coord, Direction.NE, 'O'))
+                tmp_size = self.get_row_direction_status(
+                    mp, coord, Direction.NE, 'O')[0]
+                final_coord = (coord[0] + tmp_size,
+                               coord[1] - tmp_size)
             elif (self.axe_list[3][2][1] == 1):
-                mp.add_entity(1, coord[0] - self.get_row_direction_status(mp, coord, Direction.SW, 'O'),
-                              coord[1] + self.get_row_direction_status(mp, coord, Direction.SW, 'O'))
+                tmp_size = self.get_row_direction_status(
+                    mp, coord, Direction.SW, 'O')[0]
+                final_coord = (coord[0] - tmp_size,
+                               coord[1] + tmp_size)
         else:
             raise Exception("The given direction is not valid")
+        mp.add_entity(1, final_coord[0], final_coord[1])
+        print(str(final_coord[0]) + "," + str(final_coord[1]), flush=True)
+
+    def check_lowest_defense_rule(self, actual_value: list[int, int]) -> list[int, int]:
+        if (actual_value[0] > 40):
+            return (actual_value)
+
+        if (self.check_perimeter_is_empty(3) == True):
+            return (40, 0)
+        return (actual_value)
+
+    def lowest_defense_rule(self, mp: Game_Map, coord: list[int]):
+        # reference to the Direction enum
+        choosed_open_end = random.randint(0, 7)
+        final_coord = (0, 0)
+
+        if (choosed_open_end == 0):
+            final_coord = (coord[0], coord[1] - 1)
+        if (choosed_open_end == 1):
+            final_coord = (coord[0] + 1, coord[1] - 1)
+        if (choosed_open_end == 2):
+            final_coord = (coord[0] - 1, coord[1] - 1)
+        if (choosed_open_end == 3):
+            final_coord = (coord[0] - 1, coord[1])
+        if (choosed_open_end == 4):
+            final_coord = (coord[0] + 1, coord[1])
+        if (choosed_open_end == 5):
+            final_coord = (coord[0], coord[1] + 1)
+        if (choosed_open_end == 6):
+            final_coord = (coord[0] + 1, coord[1] + 1)
+        if (choosed_open_end == 7):
+            final_coord = (coord[0] - 1, coord[1] + 1)
+        mp.add_entity(1, final_coord[0], final_coord[1])
+        print(str(final_coord[0]) + "," + str(final_coord[1]), flush=True)
 
     def move(self, mp: Game_Map):
         string = ""
         x = 0
         y = 0
+        x1 = 0
+        y1 = 0
         curr_value = (0, 0)
         while 1:
             x = random.randint(1, mp.map_size - 1)
             y = random.randint(1, mp.map_size - 1)
+            x1 = random.randint(1, mp.map_size - 1)
+            y1 = random.randint(1, mp.map_size - 1)
             if mp.check_empty(x, y) == 0:
+                break
+            if mp.check_empty(x1, y1) == 0:
                 break
         # print("IA MOVE=", x, y)
         if (len(mp.log_actions) == 0):
             mp.add_entity(1, 10, 10)
+            print("10,10", flush=True)
         elif (len(mp.log_actions) >= 2):
             print("length of map: ", len(mp.log_actions))
             print("log actions: ", mp.log_actions)
@@ -251,12 +405,19 @@ class Algo:
             curr_value = self.check_defense_third_rule(curr_value)
             curr_value = self.check_defense_fourth_rule(curr_value)
 
-            if (curr_value[0] == 50):
-                self.defense_fourth_rule(mp, (mp.log_actions[len(
-                    mp.log_actions) - 2][1], mp.log_actions[len(mp.log_actions) - 2][2]), curr_value[1])
-            elif (curr_value[0] == 55 or curr_value[1] == 60):
+            if (curr_value[0] == 55 or curr_value[1] == 60):
                 self.defense_third_rule(mp, (mp.log_actions[len(
                     mp.log_actions) - 2][1], mp.log_actions[len(mp.log_actions) - 2][2]), curr_value[1])
+            elif (curr_value[0] == 50):
+                self.defense_fourth_rule(mp, (mp.log_actions[len(
+                    mp.log_actions) - 2][1], mp.log_actions[len(mp.log_actions) - 2][2]), curr_value[1])
+            elif (curr_value[0] == 40):
+                self.lowest_defense_rule(mp, (mp.log_actions[len(
+                    mp.log_actions) - 2][1], mp.log_actions[len(mp.log_actions) - 2][2]), curr_value[1])
+            else:
+                mp.add_entity(1, x1, y1)
+                print(str(x1) + "," + str(y1), flush=True)
+
         mp.add_entity(2, x, y)
         string = str(x) + "," + str(y)
         print(string, flush=True)

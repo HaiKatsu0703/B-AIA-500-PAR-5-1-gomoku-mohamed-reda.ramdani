@@ -43,12 +43,12 @@ def main():
         except ValueError:
             print("unsupported size or other error")
             continue
-        
+
         try:
             if (inp[0].strip() == "END"):
                 print("End", flush=True)
                 break;
-            print(inp[0].strip())
+            # print(inp[0].strip())
             cm.commands[inp[0].strip()](inp)
         except KeyError:
             print("UNKNOWN", flush=True)
