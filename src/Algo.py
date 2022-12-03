@@ -6,8 +6,8 @@
 ##
 
 import random
-from DirectionEnum import *
-from Map import *
+from src.DirectionEnum import *
+from src.Map import *
 
 
 class Algo:
