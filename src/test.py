@@ -120,17 +120,27 @@ def test_2(mp):
     else:
         x_2.append(0)
 
-    print(x_1, x_2)
+    #print(x_1, x_2)
 
-
-    if (x_2[0] + x_2[1]) >= 3 and max(x_2) == x_2[0]:
+    if (abs(x_1[0] - x_2[0]) > abs(x_1[1] - x_2[1])):
         if mp.check_empty(x + x_1[0] + 1, y) == 0:
             mp.add_entity(2, x + x_1[0] + 1, y)
             return
-    elif (x_2[0] + x_2[1]) >= 3 and max(x_2) == x_2[1]:
+    if (abs(x_1[0] - x_2[0]) < abs(x_1[1] - x_2[1])):
         if mp.check_empty(x - x_1[1] - 1, y) == 0:
             mp.add_entity(2, x - x_1[1] - 1, y)
             return
+            
+
+
+    #if (x_2[0] + x_2[1]) + 1 >= 3 and max(x_2) == x_2[0]:
+    #    if mp.check_empty(x + x_1[0] + 1, y) == 0:
+    #        mp.add_entity(2, x + x_1[0] + 1, y)
+    #        return
+    #elif (x_2[0] + x_2[1]) + 1 >= 3 and max(x_2) == x_2[1]:
+    #    if mp.check_empty(x - x_1[1] - 1, y) == 0:
+    #        mp.add_entity(2, x - x_1[1] - 1, y)
+    #        return
 
     
     #if max(x_2) >= 3 and max(x_2) == x_2[0]:
@@ -165,7 +175,7 @@ def main():
     mp.add_entity(1, 7, 10)
     mp.add_entity(1, 6, 10)
     #mp.add_entity(1, 14, 10)
-    #mp.add_entity(2, 13, 10)
+    #mp.add_entity(1, 13, 10)
     mp.add_entity(1, 10, 10)
     
     #mp.add_entity(1, 12, 10)
@@ -180,3 +190,9 @@ def main():
 
 if (__name__ == "__main__"):
     main()
+
+
+#mp.add_entity(1, 12, 10)
+#mp.add_entity(1, 11, 10)
+#mp.add_entity(1, 8, 10)
+#mp.add_entity(1, 10, 10)
