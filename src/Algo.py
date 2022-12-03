@@ -6,8 +6,8 @@
 ##
 
 import random
-from src.DirectionEnum import *
-from src.Map import *
+from DirectionEnum import *
+from Map import *
 
 
 class Algo:
@@ -287,6 +287,7 @@ class Algo:
 
     def defense_third_rule(self, mp: Game_Map, coord: list[int], direction: int):
         final_coord = (0, 0)
+        print("defense_third_rule")
         if (direction == 1):
             final_coord = (
                 coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'X')[0])
@@ -307,12 +308,18 @@ class Algo:
         print(str(final_coord[0]) + "," + str(final_coord[1]), flush=True)
 
     def check_defense_fourth_rule(self, actual_value: list[int, int]) -> list[int, int]:
+        res_value: int = actual_value[0]
+        res_axe: int = 0
+
         if (actual_value[0] > 50):
             return (actual_value)
         for i in range(len(self.axe_list)):
-            if (self.axe_list[i][0] == 3 and self.axe_list[i][1] == 1):
-                return (50, i)
-        return (actual_value)
+            if ((self.axe_list[i][0] == 3 or self.axe_list[i][0] == 2) and self.axe_list[i][1] == 1):
+                res_value = 50 if (self.axe_list[i][0] == 3) else 45
+                if (res_value == 50):
+                    return (res_value, i)
+                res_axe = i
+        return (res_value, res_axe)
 
     def defense_fourth_rule(self, mp: Game_Map, coord: list[int], direction: int):
         final_coord = (0, 0)
@@ -434,7 +441,7 @@ class Algo:
             if (curr_value[0] == 55 or curr_value[0] == 60):
                 self.defense_third_rule(
                     mp, last_action_ennemy, curr_value[1])
-            elif (curr_value[0] == 50):
+            elif (curr_value[0] == 50 or curr_value[0] == 45):
                 self.defense_fourth_rule(
                     mp, last_action_ennemy, curr_value[1])
             elif (curr_value[0] == 40):
