@@ -430,7 +430,7 @@ class Algo:
 
 
     def check_attack_third_rule(self, actual_value: list[int, int]) -> list[int, int]:
-        if (actual_value[0] >= 130):
+        if (actual_value[0] >= 110):
             return (actual_value)
         for i in range(len(self.axe_list_user)):
             if (self.axe_list_user[i][0] == 4 and self.axe_list_user[i][1] == 1):
@@ -592,7 +592,7 @@ class Algo:
                 mp.log_actions[id_last_action_ennemy][1], mp.log_actions[id_last_action_ennemy][2])
             self.get_current_state(
                 mp, last_action_ennemy, "X")
-            
+
             id_last_action_user = len(mp.log_actions) - 1 if (
                 mp.log_actions[len(mp.log_actions) - 2][0] == 1) else len(mp.log_actions) - 2
             last_action_user = (mp.log_actions[id_last_action_user][1], mp.log_actions[id_last_action_user][2])
