@@ -13,48 +13,41 @@ from src.Algo_bigger_rules import *
 
 class Algo:
     def __init__(self):
-        self.axe_list = list(range(4))
+        self.axe_list_ennemy = list(range(4))
+        self.axe_list_user = list(range(4))
 
     def check_perimeter_is_empty(self, mp: Game_Map, coord, range: int) -> bool:
         north_row = self.get_row_direction_status_two_reference(
             mp, coord, Direction.N, "X", " ")
-        # print("north_row: ", north_row)
-        if (north_row[0] < 3):
+        if (north_row[0] <= range):
             return (False)
         ne_row = self.get_row_direction_status_two_reference(
             mp, coord, Direction.NE, "X", " ")
-        # print("ne_row: ", ne_row)
-        if (ne_row[0] < 3):
+        if (ne_row[0] <= range):
             return (False)
         nw_row = self.get_row_direction_status_two_reference(
             mp, coord, Direction.NW, "X", " ")
-        # print("nw_row: ", nw_row)
-        if (nw_row[0] < 3):
+        if (nw_row[0] <= range):
             return (False)
         east_row = self.get_row_direction_status_two_reference(
             mp, coord, Direction.E, "X", " ")
-        # print("east_row: ", east_row)
-        if (east_row[0] < 3):
+        if (east_row[0] <= range):
             return (False)
         west_row = self.get_row_direction_status_two_reference(
             mp, coord, Direction.W, "X", " ")
-        # print("west_row: ", west_row)
-        if (west_row[0] < 3):
+        if (west_row[0] <= range):
             return (False)
         south_row = self.get_row_direction_status_two_reference(
             mp, coord, Direction.S, "X", " ")
-        # print("south_row: ", south_row)
-        if (south_row[0] < 3):
+        if (south_row[0] <= range):
             return (False)
         se_row = self.get_row_direction_status_two_reference(
             mp, coord, Direction.SE, "X", " ")
-        # print("se_row: ", se_row)
-        if (se_row[0] < 3):
+        if (se_row[0] <= range):
             return (False)
         sw_row = self.get_row_direction_status_two_reference(
             mp, coord, Direction.SW, "X", " ")
-        # print("sw_row: ", sw_row)
-        if (sw_row[0] < 3):
+        if (sw_row[0] <= range):
             return (False)
 
         return (True)
@@ -248,27 +241,16 @@ class Algo:
         sw_row = self.get_row_direction_status(
             mp, coord, Direction.SW, wanted_char)
 
-        # print("north_row: ", north_row)
-        # print("ne_row: ", ne_row)
-        # print("nw_row: ", nw_row)
-        # print("east_row: ", east_row)
-        # print("west_row: ", west_row)
-        # print("south_row: ", south_row)
-        # print("se_row: ", se_row)
-        # print("sw_row: ", sw_row)
-
-        self.axe_list[0] = (
-            east_row[0] + (west_row[0] - 1), east_row[1] + west_row[1], (west_row[1], east_row[1]))
-        self.axe_list[1] = (north_row[0] + (south_row[0] - 1),
-                            north_row[1] + south_row[1], (north_row[1], south_row[1]))
-        self.axe_list[2] = (
-            nw_row[0] + (se_row[0] - 1), nw_row[1] + se_row[1], (nw_row[1], se_row[1]))
-        self.axe_list[3] = (
-            ne_row[0] + (sw_row[0] - 1), ne_row[1] + sw_row[1], (ne_row[1], sw_row[1]))
-        # print("horizontal_row: ", self.axe_list[0])
-        # print("vertical_row: ", self.axe_list[1])
-        # print("diag_NW_SE_row: ", self.axe_list[2])
-        # print("diag_NE_SW_row: ", self.axe_list[3])
+        if (wanted_char == "X"):
+            self.axe_list_ennemy[0] = (east_row[0] + (west_row[0] - 1), east_row[1] + west_row[1], (west_row[1], east_row[1]))
+            self.axe_list_ennemy[1] = (north_row[0] + (south_row[0] - 1), north_row[1] + south_row[1], (north_row[1], south_row[1]))
+            self.axe_list_ennemy[2] = (nw_row[0] + (se_row[0] - 1), nw_row[1] + se_row[1], (nw_row[1], se_row[1]))
+            self.axe_list_ennemy[3] = (ne_row[0] + (sw_row[0] - 1), ne_row[1] + sw_row[1], (ne_row[1], sw_row[1]))
+        elif (wanted_char == "O"):
+            self.axe_list_user[0] = (east_row[0] + (west_row[0] - 1), east_row[1] + west_row[1], (west_row[1], east_row[1]))
+            self.axe_list_user[1] = (north_row[0] + (south_row[0] - 1), north_row[1] + south_row[1], (north_row[1], south_row[1]))
+            self.axe_list_user[2] = (nw_row[0] + (se_row[0] - 1), nw_row[1] + se_row[1], (nw_row[1], se_row[1]))
+            self.axe_list_user[3] = (ne_row[0] + (sw_row[0] - 1), ne_row[1] + sw_row[1], (ne_row[1], sw_row[1]))
 
     def check_defense_third_rule(self, actual_value: list[int, int]) -> list[int, int]:
         res_value: int = actual_value[0]
@@ -277,9 +259,9 @@ class Algo:
         if (actual_value[0] > 60):
             return (actual_value)
 
-        for i in range(len(self.axe_list)):
-            if (self.axe_list[i][0] >= 2 and self.axe_list[i][1] == 2):
-                res_value = 55 if (self.axe_list[i][0] == 2) else 60
+        for i in range(len(self.axe_list_ennemy)):
+            if (self.axe_list_ennemy[i][0] >= 2 and self.axe_list_ennemy[i][1] == 2):
+                res_value = 55 if (self.axe_list_ennemy[i][0] == 2) else 60
                 res_axe = i
                 if (res_value == 60):
                     return (res_value, res_axe)
@@ -288,7 +270,6 @@ class Algo:
 
     def defense_third_rule(self, mp: Game_Map, coord: list[int], direction: int):
         final_coord = (0, 0)
-        #print("defense_third_rule")
         if (direction == 1):
             final_coord = (
                 coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'X')[0])
@@ -314,9 +295,9 @@ class Algo:
 
         if (actual_value[0] > 50):
             return (actual_value)
-        for i in range(len(self.axe_list)):
-            if ((self.axe_list[i][0] == 3 or self.axe_list[i][0] == 2) and self.axe_list[i][1] == 1):
-                res_value = 50 if (self.axe_list[i][0] == 3) else 45
+        for i in range(len(self.axe_list_ennemy)):
+            if ((self.axe_list_ennemy[i][0] == 3 or self.axe_list_ennemy[i][0] == 2) and self.axe_list_ennemy[i][1] == 1):
+                res_value = 50 if (self.axe_list_ennemy[i][0] == 3) else 45
                 if (res_value == 50):
                     return (res_value, i)
                 res_axe = i
@@ -326,37 +307,37 @@ class Algo:
         final_coord = (0, 0)
         tmp_size = 0
         if (direction == 1):
-            if (self.axe_list[1][2][0] == 1):
+            if (self.axe_list_ennemy[1][2][0] == 1):
                 final_coord = (
                     coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'X')[0])
-            elif (self.axe_list[1][2][1] == 1):
+            elif (self.axe_list_ennemy[1][2][1] == 1):
                 final_coord = (
                     coord[0], coord[1] + self.get_row_direction_status(mp, coord, Direction.S, 'X')[0])
         elif (direction == 0):
-            if (self.axe_list[0][2][0] == 1):
+            if (self.axe_list_ennemy[0][2][0] == 1):
                 final_coord = (
                     coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'X')[0], coord[1])
-            elif (self.axe_list[0][2][1] == 1):
+            elif (self.axe_list_ennemy[0][2][1] == 1):
                 final_coord = (
                     coord[0] + self.get_row_direction_status(mp, coord, Direction.E, 'X')[0], coord[1])
         elif (direction == 2):
-            if (self.axe_list[2][2][0] == 1):
+            if (self.axe_list_ennemy[2][2][0] == 1):
                 tmp_size = self.get_row_direction_status(
                     mp, coord, Direction.NW, 'X')[0]
                 final_coord = (coord[0] - tmp_size,
                                coord[1] - tmp_size)
-            elif (self.axe_list[2][2][1] == 1):
+            elif (self.axe_list_ennemy[2][2][1] == 1):
                 tmp_size = self.get_row_direction_status(
                     mp, coord, Direction.SE, 'X')[0]
                 final_coord = (coord[0] + tmp_size,
                                coord[1] + tmp_size)
         elif (direction == 3):
-            if (self.axe_list[3][2][0] == 1):
+            if (self.axe_list_ennemy[3][2][0] == 1):
                 tmp_size = self.get_row_direction_status(
                     mp, coord, Direction.NE, 'X')[0]
                 final_coord = (coord[0] + tmp_size,
                                coord[1] - tmp_size)
-            elif (self.axe_list[3][2][1] == 1):
+            elif (self.axe_list_ennemy[3][2][1] == 1):
                 tmp_size = self.get_row_direction_status(
                     mp, coord, Direction.SW, 'X')[0]
                 final_coord = (coord[0] - tmp_size,
@@ -399,42 +380,200 @@ class Algo:
         mp.add_entity(2, final_coord[0], final_coord[1])
         print(str(final_coord[0]) + "," + str(final_coord[1]), flush=True)
 
+
+    def check_attack_first_rule(self, actual_value: list[int, int]) -> list[int, int]:
+        if (actual_value[0] >= 110):
+            return (actual_value)
+        for i in range(len(self.axe_list_user)):
+            if (self.axe_list_user[i][0] == 4 and self.axe_list_user[i][1] == 2):
+                return (110, i)
+        return (actual_value)
+
+
+    def attack_first_rule(self, mp: Game_Map, coord: list[int], direction: int):
+        final_coord = (0, 0)
+        if (direction == 0):
+            final_coord = (coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O')[0], coord[1])
+        elif (direction == 1):
+            final_coord = (coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O')[0])
+        elif (direction == 2):
+            se_row = self.get_row_direction_status(mp, coord, Direction.SE, 'O')[0]
+            final_coord = (coord[0] + se_row, coord[1] + se_row)
+        elif (direction == 3):
+            sw_row = self.get_row_direction_status(mp, coord, Direction.SW, 'O')[0]
+            final_coord = (coord[0] - sw_row, coord[1] + sw_row)
+        else:
+            raise Exception("The given direction is not valid")
+        mp.add_entity(2, final_coord[0], final_coord[1])
+        print(str(final_coord[0]) + "," + str(final_coord[1]), flush=True)
+
+
+    def check_attack_third_rule(self, actual_value: list[int, int]) -> list[int, int]:
+        if (actual_value[0] >= 110):
+            return (actual_value)
+        for i in range(len(self.axe_list_user)):
+            if (self.axe_list_user[i][0] == 4 and self.axe_list_user[i][1] == 1):
+                return (130, i)
+        return (actual_value)
+
+
+    def attack_third_rule(self, mp: Game_Map, coord: list[int], direction: int):
+        final_coord = (0, 0)
+        tmp_size = 0
+        if (direction == 0):
+            if (self.axe_list_user[0][2][0] == 1):
+                final_coord = (coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O')[0], coord[1])
+            elif (self.axe_list_user[0][2][1] == 1):
+                final_coord = (coord[0] + self.get_row_direction_status(mp, coord, Direction.E, 'O')[0], coord[1])
+        elif (direction == 1):
+            if (self.axe_list_user[1][2][0] == 1):
+                final_coord = (coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O')[0])
+            elif (self.axe_list_user[1][2][1] == 1):
+                final_coord = (coord[0], coord[1] + self.get_row_direction_status(mp, coord, Direction.S, 'O')[0])
+        elif (direction == 2):
+            if (self.axe_list_user[2][2][0] == 1):
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.NW, 'O')[0]
+                final_coord = (coord[0] - tmp_size, coord[1] - tmp_size)
+            elif (self.axe_list_user[2][2][1] == 1):
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.SE, 'O')[0]
+                final_coord = (coord[0] + tmp_size, coord[1] + tmp_size)
+        elif (direction == 3):
+            if (self.axe_list_user[3][2][0] == 1):
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.NE, 'O')[0]
+                final_coord = (coord[0] + tmp_size, coord[1] - tmp_size)
+            elif (self.axe_list_user[3][2][1] == 1):
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.SW, 'O')[0]
+                final_coord = (coord[0] - tmp_size, coord[1] + tmp_size)
+        else:
+            raise Exception("The given direction is not valid")
+        mp.add_entity(2, final_coord[0], final_coord[1])
+        print(str(final_coord[0]) + "," + str(final_coord[1]), flush=True)
+
+
+    def check_perimeter_is_empty_for_user(self, mp: Game_Map, coord, range: int, direction: int) -> bool:
+
+        if (direction == 0):
+            east_row = self.get_row_direction_status_two_reference(
+                mp, coord, Direction.E, "O", " ")
+            if (east_row[0] < 3):
+                return (False)
+            west_row = self.get_row_direction_status_two_reference(
+                mp, coord, Direction.W, "O", " ")
+            if (west_row[0] < 3):
+                return (False)
+        elif (direction == 1):
+            north_row = self.get_row_direction_status_two_reference(
+                mp, coord, Direction.N, "O", " ")
+            if (north_row[0] < 3):
+                return (False)
+            south_row = self.get_row_direction_status_two_reference(
+                mp, coord, Direction.S, "O", " ")
+            if (south_row[0] < 3):
+                return (False)
+        elif (direction == 2):
+            nw_row = self.get_row_direction_status_two_reference(
+                mp, coord, Direction.NW, "O", " ")
+            if (nw_row[0] < 3):
+                return (False)
+            se_row = self.get_row_direction_status_two_reference(
+                mp, coord, Direction.SE, "O", " ")
+            if (se_row[0] < 3):
+                return (False)
+        elif (direction == 3):
+            ne_row = self.get_row_direction_status_two_reference(
+                mp, coord, Direction.NE, "O", " ")
+            if (ne_row[0] < 3):
+                return (False)
+            sw_row = self.get_row_direction_status_two_reference(
+                mp, coord, Direction.SW, "O", " ")
+            if (sw_row[0] < 3):
+                return (False)
+        return (True)
+
+
+    def check_attack_fourth_rule(self, mp: Game_Map, coord: list[int], actual_value: list[int, int]) -> list[int, int]:
+        if (actual_value[0] >= 65):
+            return (actual_value)
+        for i in range(len(self.axe_list_user)):
+            if ((self.axe_list_user[i][0] == 3 and self.axe_list_user[i][1] == 2)
+                and (self.check_perimeter_is_empty_for_user(mp, coord, 2, i) == True)):
+                return (65, i)
+        return (actual_value)
+
+    def attack_fourth_rule(self, mp: Game_Map, coord: list[int], direction: int):
+        final_coord = (0, 0)
+        tmp_size = 0
+        if (direction == 1):
+            if (self.axe_list_user[1][2][0] == 1):
+                final_coord = (coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O')[0])
+            elif (self.axe_list_user[1][2][1] == 1):
+                final_coord = (coord[0], coord[1] + self.get_row_direction_status(mp, coord, Direction.S, 'O')[0])
+        elif (direction == 0):
+            if (self.axe_list_user[0][2][0] == 1):
+                final_coord = (coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O')[0], coord[1])
+            elif (self.axe_list_user[0][2][1] == 1):
+                final_coord = (coord[0] + self.get_row_direction_status(mp, coord, Direction.E, 'O')[0], coord[1])
+        elif (direction == 2):
+            if (self.axe_list_user[2][2][0] == 1):
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.NW, 'O')[0]
+                final_coord = (coord[0] - tmp_size, coord[1] - tmp_size)
+            elif (self.axe_list_user[2][2][1] == 1):
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.SE, 'O')[0]
+                final_coord = (coord[0] + tmp_size, coord[1] + tmp_size)
+        elif (direction == 3):
+            if (self.axe_list_user[3][2][0] == 1):
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.NE, 'O')[0]
+                final_coord = (coord[0] + tmp_size, coord[1] - tmp_size)
+            elif (self.axe_list_user[3][2][1] == 1):
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.SW, 'O')[0]
+                final_coord = (coord[0] - tmp_size, coord[1] + tmp_size)
+        else:
+            raise Exception("The given direction is not valid")
+        mp.add_entity(2, final_coord[0], final_coord[1])
+        print(str(final_coord[0]) + "," + str(final_coord[1]), flush=True)
+
+
     def move(self, mp: Game_Map):
-        string = ""
-        # x = 0
-        # y = 0
         x1 = 0
         y1 = 0
-        # static variable python
         curr_value = (0, 0)
         while 1:
-            # x = random.randint(1, mp.map_size - 1)
-            # y = random.randint(1, mp.map_size - 1)
             x1 = random.randint(1, mp.map_size - 1)
             y1 = random.randint(1, mp.map_size - 1)
             if mp.check_empty(x1, y1) == 0:
                 break
-            # if mp.check_empty(x, y) == 0:
-                # break
-        # print("IA MOVE=", x, y)
         if (len(mp.log_actions) == 0):
             mp.add_entity(2, x1, y1)
             print(str(x1) + "," + str(y1), flush=True)
             return
         elif (len(mp.log_actions) >= 1):
-            # print("length of map: ", len(mp.log_actions))
-            # print("log actions: ", mp.log_actions)
-            # print("log actions length: ", len(mp.log_actions))
-            # print("log actions last: ",
-            #   mp.log_actions[len(mp.log_actions) - 2])
+
+            # if fourth_third_bigger_rules(mp) == "Found":
+                # return
+
+            id_last_action_user = len(mp.log_actions) - 1 if (
+                mp.log_actions[len(mp.log_actions) - 2][0] == 1) else len(mp.log_actions) - 2
+            last_action_user = (mp.log_actions[id_last_action_user][1], mp.log_actions[id_last_action_user][2])
+            self.get_current_state(mp, last_action_user, "O")
+
+            curr_value = self.check_attack_first_rule(curr_value)
+            curr_value = self.check_attack_third_rule(curr_value)
+            curr_value = self.check_attack_fourth_rule(mp, last_action_user, curr_value)
+
+            if (curr_value[0] >= 110):
+                if (curr_value[0] == 110):
+                    self.attack_first_rule(mp, last_action_user, curr_value[1])
+                if (curr_value[0] == 130):
+                    self.attack_third_rule(mp, last_action_user, curr_value[1])
+                return
+
             id_last_action_ennemy = len(mp.log_actions) - 2 if (
                 mp.log_actions[len(mp.log_actions) - 2][0] == 1) else len(mp.log_actions) - 1
             last_action_ennemy = (
                 mp.log_actions[id_last_action_ennemy][1], mp.log_actions[id_last_action_ennemy][2])
             self.get_current_state(
                 mp, last_action_ennemy, "X")
-            if fourth_third_bigger_rules(mp) == "Found":
-                return
+
             curr_value = self.check_defense_third_rule(curr_value)
             curr_value = self.check_defense_fourth_rule(curr_value)
             curr_value = self.check_lowest_defense_rule(
@@ -449,10 +588,9 @@ class Algo:
             elif (curr_value[0] == 40):
                 self.lowest_defense_rule(
                     mp, last_action_ennemy)
+            elif (curr_value[0] == 65):
+                self.attack_fourth_rule(mp, last_action_user, curr_value[1])
             else:
                 mp.add_entity(2, x1, y1)
                 print(str(x1) + "," + str(y1), flush=True)
 
-        # mp.add_entity(2, x, y)
-        # string = str(x) + "," + str(y)
-        # print(string, flush=True)

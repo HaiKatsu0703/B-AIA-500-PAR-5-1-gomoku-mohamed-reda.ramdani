@@ -6,8 +6,8 @@
 ##
 
 import sys
-from Map import *
-from Algo import *
+from src.Map import *
+from src.Algo import *
 
 class Command_handler:
     def __init__(self):
@@ -44,7 +44,7 @@ class Command_handler:
 
         x = int(argv[1].split(',')[0])
         y = int(argv[1].split(',')[1])
-        
+
         if x > self.mp.map_size or y >= self.mp.map_size or x < 0 or y < 0:
             print("ERROR", flush=True)
             return 1
