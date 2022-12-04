@@ -6,7 +6,6 @@
 ## main
 ##
 
-import random
 from src.Map import *
 from src.Commands import *
 
