@@ -263,13 +263,11 @@ class Algo:
             self.axe_list_ennemy[1] = (north_row[0] + (south_row[0] - 1), north_row[1] + south_row[1], (north_row[1], south_row[1]))
             self.axe_list_ennemy[2] = (nw_row[0] + (se_row[0] - 1), nw_row[1] + se_row[1], (nw_row[1], se_row[1]))
             self.axe_list_ennemy[3] = (ne_row[0] + (sw_row[0] - 1), ne_row[1] + sw_row[1], (ne_row[1], sw_row[1]))
-        #ADD HERE
         elif (wanted_char == "O"):
             self.axe_list_user[0] = (east_row[0] + (west_row[0] - 1), east_row[1] + west_row[1], (west_row[1], east_row[1]))
             self.axe_list_user[1] = (north_row[0] + (south_row[0] - 1), north_row[1] + south_row[1], (north_row[1], south_row[1]))
             self.axe_list_user[2] = (nw_row[0] + (se_row[0] - 1), nw_row[1] + se_row[1], (nw_row[1], se_row[1]))
             self.axe_list_user[3] = (ne_row[0] + (sw_row[0] - 1), ne_row[1] + sw_row[1], (ne_row[1], sw_row[1]))
-        # ---
 
         # print("horizontal_row: ", self.axe_list_ennemy[0])
         # print("vertical_row: ", self.axe_list_ennemy[1])
@@ -404,7 +402,6 @@ class Algo:
         print(str(final_coord[0]) + "," + str(final_coord[1]), flush=True)
 
 
-    # ADD HERE
     def check_attack_first_rule(self, actual_value: list[int, int]) -> list[int, int]:
         if (actual_value[0] >= 110):
             return (actual_value)
@@ -474,91 +471,6 @@ class Algo:
         print(str(final_coord[0]) + "," + str(final_coord[1]), flush=True)
 
 
-    def move(self, mp: Game_Map):
-        string = ""
-        # x = 0
-        # y = 0
-        x1 = 0
-        y1 = 0
-        # static variable python
-        curr_value = (0, 0)
-        while 1:
-            # x = random.randint(1, mp.map_size - 1)
-            # y = random.randint(1, mp.map_size - 1)
-            x1 = random.randint(1, mp.map_size - 1)
-            y1 = random.randint(1, mp.map_size - 1)
-            if mp.check_empty(x1, y1) == 0:
-                break
-            # if mp.check_empty(x, y) == 0:
-                # break
-        # print("IA MOVE=", x, y)
-        if (len(mp.log_actions) == 0):
-            mp.add_entity(2, x1, y1)
-            print(str(x1) + "," + str(y1), flush=True)
-            return
-        elif (len(mp.log_actions) >= 1):
-            # print("length of map: ", len(mp.log_actions))
-            # print("log actions: ", mp.log_actions)
-            # print("log actions length: ", len(mp.log_actions))
-            # print("log actions last: ",
-            #   mp.log_actions[len(mp.log_actions) - 2])
-            id_last_action_ennemy = len(mp.log_actions) - 2 if (
-                mp.log_actions[len(mp.log_actions) - 2][0] == 1) else len(mp.log_actions) - 1
-            last_action_ennemy = (
-                mp.log_actions[id_last_action_ennemy][1], mp.log_actions[id_last_action_ennemy][2])
-            self.get_current_state(
-                mp, last_action_ennemy, "X")
-            
-            # ADD HERE
-            id_last_action_user = len(mp.log_actions) - 1 if (
-                mp.log_actions[len(mp.log_actions) - 2][0] == 1) else len(mp.log_actions) - 2
-            last_action_user = (mp.log_actions[id_last_action_user][1], mp.log_actions[id_last_action_user][2])
-            self.get_current_state(mp, last_action_user, "O")
-            # ---
-
-            curr_value = self.check_defense_third_rule(curr_value)
-            curr_value = self.check_defense_fourth_rule(curr_value)
-            curr_value = self.check_lowest_defense_rule(
-                mp, last_action_ennemy, curr_value)
-
-            # ADD HERE
-            curr_value = self.check_attack_first_rule(curr_value)
-            curr_value = self.check_attack_third_rule(curr_value)
-            #curr_value = self.check_attack_fourth_rule(mp, last_action_user, curr_value)
-            #---
-
-            if (curr_value[0] == 55 or curr_value[0] == 60):
-                self.defense_third_rule(
-                    mp, last_action_ennemy, curr_value[1])
-            elif (curr_value[0] == 50):
-                self.defense_fourth_rule(
-                    mp, last_action_ennemy, curr_value[1])
-            elif (curr_value[0] == 40):
-                self.lowest_defense_rule(
-                    mp, last_action_ennemy)
-            # ADD HERE
-            #elif (curr_value[0] == 65):
-            #    self.attack_fourth_rule(
-            #        mp, last_action_user, curr_value[1])
-            elif (curr_value[0] >= 110):
-                if (curr_value[0] == 110):
-                    self.attack_first_rule(mp, last_action_user, curr_value[1])
-                if (curr_value[0] == 130):
-                    self.attack_third_rule(mp, last_action_user, curr_value[1])
-                #elif (curr_value[0] == 140):
-                #    self.attack_fourth_rule(mp, last_action_user, curr_value[1])
-            # ---
-            else:
-                mp.add_entity(2, x1, y1)
-                print(str(x1) + "," + str(y1), flush=True)
-
-        # mp.add_entity(2, x, y)
-        # string = str(x) + "," + str(y)
-        # print(string, flush=True)
-
-    # ADD HERE
-
-
     def check_perimeter_is_empty_for_user(self, mp: Game_Map, coord, range: int) -> bool:
         north_row = self.get_row_direction_status_two_reference(
             mp, coord, Direction.N, "O", " ")
@@ -604,13 +516,13 @@ class Algo:
 
 
     def check_attack_fourth_rule(self, mp: Game_Map, coord: list[int], actual_value: list[int, int]) -> list[int, int]:
-        if (actual_value[0] > 65):
+        if (actual_value[0] == 65):
             return (actual_value)
         for i in range(len(self.axe_list_user)):
             if ((self.axe_list_user[i][0] == 3 and self.axe_list_user[i][1] == 2)
                 and (self.check_perimeter_is_empty_for_user(mp, coord, 2) == True)):
                 return (65, i)
-            return (actual_value)
+        return (actual_value)
 
 
     def attack_fourth_rule(self, mp: Game_Map, coord: list[int], direction: int):
@@ -618,46 +530,106 @@ class Algo:
         tmp_size = 0
         if (direction == 1):
             if (self.axe_list_user[1][2][0] == 1):
-                final_coord = (
-                    coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O')[0])
+                final_coord = (coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O')[0])
             elif (self.axe_list_user[1][2][1] == 1):
-                final_coord = (
-                    coord[0], coord[1] + self.get_row_direction_status(mp, coord, Direction.S, 'O')[0])
+                final_coord = (coord[0], coord[1] + self.get_row_direction_status(mp, coord, Direction.S, 'O')[0])
         elif (direction == 0):
             if (self.axe_list_user[0][2][0] == 1):
-                final_coord = (
-                    coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O')[0], coord[1])
+                final_coord = (coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O')[0], coord[1])
             elif (self.axe_list_user[0][2][1] == 1):
-                final_coord = (
-                    coord[0] + self.get_row_direction_status(mp, coord, Direction.E, 'O')[0], coord[1])
+                final_coord = (coord[0] + self.get_row_direction_status(mp, coord, Direction.E, 'O')[0], coord[1])
         elif (direction == 2):
             if (self.axe_list_user[2][2][0] == 1):
-                tmp_size = self.get_row_direction_status(
-                    mp, coord, Direction.NW, 'O')[0]
-                final_coord = (coord[0] - tmp_size,
-                               coord[1] - tmp_size)
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.NW, 'O')[0]
+                final_coord = (coord[0] - tmp_size, coord[1] - tmp_size)
             elif (self.axe_list_user[2][2][1] == 1):
-                tmp_size = self.get_row_direction_status(
-                    mp, coord, Direction.SE, 'O')[0]
-                final_coord = (coord[0] + tmp_size,
-                               coord[1] + tmp_size)
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.SE, 'O')[0]
+                final_coord = (coord[0] + tmp_size, coord[1] + tmp_size)
         elif (direction == 3):
             if (self.axe_list_user[3][2][0] == 1):
-                tmp_size = self.get_row_direction_status(
-                    mp, coord, Direction.NE, 'O')[0]
-                final_coord = (coord[0] + tmp_size,
-                               coord[1] - tmp_size)
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.NE, 'O')[0]
+                final_coord = (coord[0] + tmp_size, coord[1] - tmp_size)
             elif (self.axe_list_user[3][2][1] == 1):
-                tmp_size = self.get_row_direction_status(
-                    mp, coord, Direction.SW, 'O')[0]
-                final_coord = (coord[0] - tmp_size,
-                               coord[1] + tmp_size)
+                tmp_size = self.get_row_direction_status(mp, coord, Direction.SW, 'O')[0]
+                final_coord = (coord[0] - tmp_size, coord[1] + tmp_size)
         else:
             raise Exception("The given direction is not valid")
         mp.add_entity(2, final_coord[0], final_coord[1])
         print(str(final_coord[0]) + "," + str(final_coord[1]), flush=True)
 
-    # ---
+
+    def move(self, mp: Game_Map):
+        string = ""
+        # x = 0
+        # y = 0
+        x1 = 0
+        y1 = 0
+        # static variable python
+        curr_value = (0, 0)
+        while 1:
+            # x = random.randint(1, mp.map_size - 1)
+            # y = random.randint(1, mp.map_size - 1)
+            x1 = random.randint(1, mp.map_size - 1)
+            y1 = random.randint(1, mp.map_size - 1)
+            if mp.check_empty(x1, y1) == 0:
+                break
+            # if mp.check_empty(x, y) == 0:
+                # break
+        # print("IA MOVE=", x, y)
+        if (len(mp.log_actions) == 0):
+            mp.add_entity(2, x1, y1)
+            print(str(x1) + "," + str(y1), flush=True)
+            return
+        elif (len(mp.log_actions) >= 1):
+            # print("length of map: ", len(mp.log_actions))
+            # print("log actions: ", mp.log_actions)
+            # print("log actions length: ", len(mp.log_actions))
+            # print("log actions last: ",
+            #   mp.log_actions[len(mp.log_actions) - 2])
+            id_last_action_ennemy = len(mp.log_actions) - 2 if (
+                mp.log_actions[len(mp.log_actions) - 2][0] == 1) else len(mp.log_actions) - 1
+            last_action_ennemy = (
+                mp.log_actions[id_last_action_ennemy][1], mp.log_actions[id_last_action_ennemy][2])
+            self.get_current_state(
+                mp, last_action_ennemy, "X")
+            
+            id_last_action_user = len(mp.log_actions) - 1 if (
+                mp.log_actions[len(mp.log_actions) - 2][0] == 1) else len(mp.log_actions) - 2
+            last_action_user = (mp.log_actions[id_last_action_user][1], mp.log_actions[id_last_action_user][2])
+            self.get_current_state(mp, last_action_user, "O")
+
+            curr_value = self.check_defense_third_rule(curr_value)
+            curr_value = self.check_defense_fourth_rule(curr_value)
+            curr_value = self.check_lowest_defense_rule(
+                mp, last_action_ennemy, curr_value)
+
+            curr_value = self.check_attack_first_rule(curr_value)
+            curr_value = self.check_attack_third_rule(curr_value)
+            curr_value = self.check_attack_fourth_rule(mp, last_action_user, curr_value)
+
+            if (curr_value[0] == 55 or curr_value[0] == 60):
+                self.defense_third_rule(
+                    mp, last_action_ennemy, curr_value[1])
+            elif (curr_value[0] == 50):
+                self.defense_fourth_rule(
+                    mp, last_action_ennemy, curr_value[1])
+            elif (curr_value[0] == 40):
+                self.lowest_defense_rule(
+                    mp, last_action_ennemy)
+            elif (curr_value[0] == 65):
+                self.attack_fourth_rule(mp, last_action_user, curr_value[1])
+            elif (curr_value[0] >= 110):
+                if (curr_value[0] == 110):
+                    self.attack_first_rule(mp, last_action_user, curr_value[1])
+                if (curr_value[0] == 130):
+                    self.attack_third_rule(mp, last_action_user, curr_value[1])
+            else:
+                mp.add_entity(2, x1, y1)
+                print(str(x1) + "," + str(y1), flush=True)
+
+        # mp.add_entity(2, x, y)
+        # string = str(x) + "," + str(y)
+        # print(string, flush=True)
 
     # TO SEE WITH ASH
     #def check_attack_second_rule(self, actual_value: list[int, int]) -> list[int, int]:
