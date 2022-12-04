@@ -5,7 +5,7 @@
 # Algo_bigger_rules
 ##
 
-from Map import *
+from src.Map import *
 
 def check_in_range(mp, *args):
     for i in range (len(args)):    

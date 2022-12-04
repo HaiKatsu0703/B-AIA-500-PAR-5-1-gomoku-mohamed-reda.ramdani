@@ -6,8 +6,9 @@
 ##
 
 import random
-from DirectionEnum import *
-from Map import *
+from src.DirectionEnum import *
+from src.Map import *
+from src.Algo_bigger_rules import *
 
 
 class Algo:
@@ -432,7 +433,8 @@ class Algo:
                 mp.log_actions[id_last_action_ennemy][1], mp.log_actions[id_last_action_ennemy][2])
             self.get_current_state(
                 mp, last_action_ennemy, "X")
-
+            if fourth_third_bigger_rules(mp) == "Found":
+                return
             curr_value = self.check_defense_third_rule(curr_value)
             curr_value = self.check_defense_fourth_rule(curr_value)
             curr_value = self.check_lowest_defense_rule(
