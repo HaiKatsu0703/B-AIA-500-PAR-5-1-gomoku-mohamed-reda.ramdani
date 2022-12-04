@@ -6,8 +6,8 @@
 ## main
 ##
 
-from Map import *
-from Commands import *
+from src.Map import *
+from src.Commands import *
 
 def main():
     cm = Command_handler()

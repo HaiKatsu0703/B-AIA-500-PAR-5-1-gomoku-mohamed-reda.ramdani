@@ -6,8 +6,8 @@
 ##
 
 import sys
-from Map import *
-from Algo import *
+from src.Map import *
+from src.Algo import *
 
 class Command_handler:
     def __init__(self):

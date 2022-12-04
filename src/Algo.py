@@ -6,9 +6,9 @@
 ##
 
 import random
-from DirectionEnum import *
-from Map import *
-from Algo_bigger_rules import *
+from src.DirectionEnum import *
+from src.Map import *
+from src.Algo_bigger_rules import *
 
 
 class Algo:
