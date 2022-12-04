@@ -32,8 +32,7 @@ class Command_handler:
             self.mp.create_map(20)
             print("OK", flush=True)
             return
-        print("Size must be between 5 and 20", flush=True)
-        exit(84)
+        print("ERROR", flush=True)
 
     def Turn_command(self, argv):
         if argv[1].find(',') == False or len(argv) != 2:
