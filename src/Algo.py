@@ -252,6 +252,17 @@ class Algo:
             self.axe_list_user[2] = (nw_row[0] + (se_row[0] - 1), nw_row[1] + se_row[1], (nw_row[1], se_row[1]))
             self.axe_list_user[3] = (ne_row[0] + (sw_row[0] - 1), ne_row[1] + sw_row[1], (ne_row[1], sw_row[1]))
 
+    def check_defense_second_rule(self, actual_value: list[int, int]) -> list[int, int]:
+
+        if (actual_value[0] > 80):
+            return (actual_value)
+
+        for i in range(len(self.axe_list_ennemy)):
+            if (self.axe_list_ennemy[i][0] == 4 and self.axe_list_ennemy[i][1] == 1):
+                    return (80, i)
+
+        return (actual_value)
+
     def check_defense_third_rule(self, actual_value: list[int, int]) -> list[int, int]:
         res_value: int = actual_value[0]
         res_axe: int = 0
@@ -574,12 +585,15 @@ class Algo:
             self.get_current_state(
                 mp, last_action_ennemy, "X")
 
+            curr_value = self.check_defense_second_rule(curr_value)
             curr_value = self.check_defense_third_rule(curr_value)
             curr_value = self.check_defense_fourth_rule(curr_value)
             curr_value = self.check_lowest_defense_rule(
                 mp, last_action_ennemy, curr_value)
 
-            if (curr_value[0] == 55 or curr_value[0] == 60):
+            if (curr_value[0] == 80):
+                self.defense_fourth_rule(mp, last_action_ennemy, curr_value[1])
+            elif (curr_value[0] == 55 or curr_value[0] == 60):
                 self.defense_third_rule(
                     mp, last_action_ennemy, curr_value[1])
             elif (curr_value[0] == 50 or curr_value[0] == 45):
