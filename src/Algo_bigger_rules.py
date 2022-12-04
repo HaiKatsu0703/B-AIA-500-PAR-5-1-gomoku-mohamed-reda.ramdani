@@ -5,7 +5,7 @@
 # Algo_bigger_rules
 ##
 
-from src.Map import *
+#from Map import *
 
 def check_in_range(mp, *args):
     for i in range (len(args)):    
@@ -139,11 +139,11 @@ def fourth_third_bigger_rules(mp):
     add_diag_neg_1 = find_diagonal(mp, "neg", x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1)
     add_diag_neg_2 = find_diagonal(mp, "neg", x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1)
     
-    add_x_left +=  res_x[0] + res_x[1] + 2
-    add_x_right +=  res_x[0] + res_x[1] + 2
+    add_x_left +=  res_x[0] + res_x[1] + 1
+    add_x_right +=  res_x[0] + res_x[1] + 1
 
-    add_y_up +=  res_y[0] + res_y[1] + 2
-    add_y_down +=  res_y[0] + res_y[1] + 2
+    add_y_up +=  res_y[0] + res_y[1] + 1
+    add_y_down +=  res_y[0] + res_y[1] + 1
 
     add_diag_pos_1 = add_diag_pos_1[0] + add_diag_pos_1[1] + 1
     add_diag_pos_2 = add_diag_pos_2[0] + add_diag_pos_2[1] + 1
@@ -191,7 +191,7 @@ def fourth_third_bigger_rules(mp):
             print(str(x + res_diag_neg[1] + 1) + "," + str(y - res_diag_neg[1] - 1), flush=True)
             return "Found"
     ######
-    if (add_x_left >= add_x_right and add_x_left >= 4 and add_x_left >= add_diag_pos_1 and add_x_left >= add_diag_pos_2):
+    if (add_x_left >= add_x_right and add_x_left >= add_y_down and add_x_left >= add_y_up and add_x_left >= 4 and add_x_left >= add_diag_pos_1 and add_x_left >= add_diag_pos_2):
         if check_in_range(mp, x - res_x[0] - 1) == 0 and mp.check_empty(x - res_x[0] - 1, y) == 0:
             mp.add_entity(2, x - res_x[0] - 1, y)
             print(str(x - res_x[0] - 1) + "," + str(y), flush=True)
