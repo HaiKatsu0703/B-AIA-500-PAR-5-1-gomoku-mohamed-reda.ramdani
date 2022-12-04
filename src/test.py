@@ -160,6 +160,7 @@ def check_alignement(mp, x, y):
     
 
 #              Check alignement of three
+
     if (add_x >= add_y and add_x == 3):
         if check_in_range(mp, x - res_x[0] - 1) == 0 and mp.check_empty(x - res_x[0] - 1, y) == 0:
             mp.add_entity(2, x - res_x[0] - 1, y)
@@ -226,11 +227,11 @@ def test_2(mp):
     add_diag_neg_1 = add_diag_neg_1[0] + add_diag_neg_1[1] + 1
     add_diag_neg_2 = add_diag_neg_2[0] + add_diag_neg_2[1] + 1
     
-    if (add_x_left >= add_x_right and add_x_left >= 5):
+    if (add_x_left >= add_x_right and add_x_left >= 4):
         if check_in_range(mp, x - res_ali[0][0] - 1) == 0 and mp.check_empty(x - res_ali[0][0] - 1, y) == 0:
             mp.add_entity(2, x - res_ali[0][0] - 1, y)
             return "Found"
-    if add_x_left < add_x_right and add_x_right >= 5:
+    if add_x_left < add_x_right and add_x_right >= 4:
         if check_in_range(mp, x + res_ali[0][1] + 1) == 0 and mp.check_empty(x + res_ali[0][1] + 1, y) == 0:
             mp.add_entity(2, x + res_ali[0][1] + 1, y)
             return "Found"
@@ -263,6 +264,117 @@ def test_2(mp):
             return "Found"
     return "Nothing"
 
+def fourth_third_bigger_rules(mp):
+    x = mp.log_actions[len(mp.log_actions) - 1][1]
+    y = mp.log_actions[len(mp.log_actions) - 1][2]
+
+    res_x = find_on_line(mp, 'x', x, y)
+    res_y = find_on_line(mp, 'y', x, y)
+    
+    res_diag_pos = find_diagonal(mp, 'pos', x, y)
+    res_diag_neg = find_diagonal(mp, 'neg', x, y)
+    
+    
+    add_x = res_x[0] + res_x[1] + 1
+    add_y = res_y[0] + res_y[1] + 1
+        
+    add_diag_pos = res_diag_pos[0] + res_diag_pos[1] + 1
+    add_diag_neg = res_diag_neg[0] + res_diag_neg[1] + 1
+    
+    add_x_left = find_in_direction(mp, 'x', -1, x - res_x[0] - 1, y) + res_x[0] + res_x[1] + 1
+    add_x_right = find_in_direction(mp, 'x', 1, x + res_x[1] + 1, y) + res_x[0] + res_x[1] + 1
+
+    add_y_up = find_in_direction(mp, 'y', -1, x, y - res_y[0] - 1) + res_y[0] + res_y[1] + 1
+    add_y_down = find_in_direction(mp, 'y', 1, x, y + res_y[1] + 1) + res_y[0] + res_y[1] + 1
+
+    add_diag_pos_1 = find_diagonal(mp, "pos", x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1)
+    add_diag_pos_2 = find_diagonal(mp, "pos", x + res_diag_pos[1] + 1, y - res_diag_pos[1] + 1)
+
+    add_diag_neg_1 = find_diagonal(mp, "neg", x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1)
+    add_diag_neg_2 = find_diagonal(mp, "neg", x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1)
+    
+    add_x_left +=  res_x[0] + res_x[1] + 2
+    add_x_right +=  res_x[0] + res_x[1] + 2
+
+    add_y_up +=  res_y[0] + res_y[1] + 2
+    add_y_down +=  res_y[0] + res_y[1] + 2
+
+    add_diag_pos_1 = add_diag_pos_1[0] + add_diag_pos_1[1] + 1
+    add_diag_pos_2 = add_diag_pos_2[0] + add_diag_pos_2[1] + 1
+
+    add_diag_neg_1 = add_diag_neg_1[0] + add_diag_neg_1[1] + 1
+    add_diag_neg_2 = add_diag_neg_2[0] + add_diag_neg_2[1] + 1
+
+
+    #####
+    if (add_x >= add_y and add_x == 3):
+        if check_in_range(mp, x - res_x[0] - 1) == 0 and mp.check_empty(x - res_x[0] - 1, y) == 0:
+            mp.add_entity(2, x - res_x[0] - 1, y)
+            return "Found"
+        elif check_in_range(mp, x + res_x[1] + 1) == 0 and mp.check_empty(x + res_x[1] + 1, y) == 0:
+            mp.add_entity(2, x + res_x[1] + 1, y)
+            return "Found"
+    elif add_x < add_y and add_y == 3:
+        if check_in_range(mp, y - res_y[0] - 1) == 0 and mp.check_empty(x, y - res_y[0] - 1) == 0:
+            mp.add_entity(2, x, y - res_y[0] - 1)
+            return "Found"
+        elif check_in_range(mp, y + res_y[1] + 1) == 0 and mp.check_empty(x, y + res_y[1] + 1) == 0:
+            mp.add_entity(2, x, y + res_y[1] + 1)
+            return "Found"
+    
+    if add_diag_pos >= add_diag_neg and add_diag_pos == 3:
+        if check_in_range(mp, x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1) == 0 and mp.check_empty(x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1) == 0:
+            mp.add_entity(2, x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1)
+            return "Found"
+        elif check_in_range(mp, x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1) == 0 and mp.check_empty(x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1) == 0:
+            mp.add_entity(2, x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1)
+            return "Found"
+    if add_diag_pos < add_diag_neg and add_diag_neg == 3:
+        if check_in_range(mp, x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1) == 0 and mp.check_empty(x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1) == 0:
+            mp.add_entity(2, x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1)
+            return "Found"
+        elif check_in_range(mp, x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1) == 0 and mp.check_empty(x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1) == 0:
+            mp.add_entity(2, x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1)
+            return "Found"
+    ######
+    if (add_x_left >= add_x_right and add_x_left >= 4):
+        if check_in_range(mp, x - res_x[0] - 1) == 0 and mp.check_empty(x - res_x[0] - 1, y) == 0:
+            mp.add_entity(2, x - res_x[0] - 1, y)
+            return "Found"
+    if add_x_left < add_x_right and add_x_right >= 4:
+        if check_in_range(mp, x + res_x[1] + 1) == 0 and mp.check_empty(x + res_x[1] + 1, y) == 0:
+            mp.add_entity(2, x + res_x[1] + 1, y)
+            return "Found"
+
+    if (add_y_up >= add_y_down and add_y_up >= 4):
+        if check_in_range(mp, y - res_y[0] - 1) == 0 and mp.check_empty(x, y - res_y[0] - 1) == 0:
+            mp.add_entity(2, x, y - res_y[0] - 1)
+            return "Found"
+    if (add_y_up < add_y_down and add_y_down >= 4):
+        if check_in_range(mp, y + res_y[1] + 1) == 0 and mp.check_empty(x, y + res_y[1] + 1) == 0:
+            mp.add_entity(2, x, y + res_y[1] + 1)
+            return "Found"
+    
+    if (add_diag_pos_1 >= add_diag_pos_2 and add_diag_pos_1 >= 4):
+        if check_in_range(mp, x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1) == 0 and mp.check_empty(x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1) == 0:
+            mp.add_entity(2, x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1)
+            return "Found"
+    if (add_diag_pos_1 < add_diag_pos_2 and add_diag_pos_2 >= 4):
+        if check_in_range(mp, x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1) == 0 and mp.check_empty(x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1) == 0:
+            mp.add_entity(2, x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1)
+            return "Found"
+    
+    if (add_diag_neg_1 >= add_diag_neg_2 and add_diag_neg_1 >= 4):
+        if check_in_range(mp, x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1) == 0 and mp.check_empty(x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1) == 0:
+            mp.add_entity(2, x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1)
+            return "Found"
+    if (add_diag_neg_1 < add_diag_neg_2 and add_diag_neg_2 >= 4):
+        if check_in_range(mp, x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1) == 0 and mp.check_empty(x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1) == 0:
+            mp.add_entity(2, x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1)
+            return "Found"
+    return "Nothing"
+    
+
         
 
 def main():
@@ -280,9 +392,16 @@ def main():
     #mp.add_entity(1, 0, 2)
     #mp.add_entity(1, 1, 1)
     #mp.add_entity(1, 2, 0)
+    
+    #mp.add_entity(1, 8, 8)
+    #mp.add_entity(1, 11, 11)
+    #mp.add_entity(1, 10, 10)
+    
+    
+    mp.add_entity(1, 10, 10)
 
-
-    test_2(mp)
+    fourth_third_bigger_rules(mp)
+    #test_2(mp)
     mp.print_map()
     
     return 0
