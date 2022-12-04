@@ -16,7 +16,7 @@ def main():
         try:
             inp = input().split()
             if (inp[0].strip() == "END"):
-                print("End", flush=True)
+                print("END", flush=True)
                 break
             cm.commands[inp[0].strip()](inp)
         except KeyError:
