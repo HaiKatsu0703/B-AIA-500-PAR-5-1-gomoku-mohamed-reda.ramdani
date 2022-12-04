@@ -298,7 +298,7 @@ class Algo:
 
     def defense_third_rule(self, mp: Game_Map, coord: list[int], direction: int):
         final_coord = (0, 0)
-        #print("defense_third_rule")
+        # print("defense_third_rule")
         if (direction == 1):
             final_coord = (
                 coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'X')[0])
@@ -324,9 +324,9 @@ class Algo:
 
         if (actual_value[0] > 50):
             return (actual_value)
-        for i in range(len(self.axe_list)):
-            if ((self.axe_list[i][0] == 3 or self.axe_list[i][0] == 2) and self.axe_list[i][1] == 1):
-                res_value = 50 if (self.axe_list[i][0] == 3) else 45
+        for i in range(len(self.axe_list_ennemy)):
+            if ((self.axe_list_ennemy[i][0] == 3 or self.axe_list_ennemy[i][0] == 2) and self.axe_list_ennemy[i][1] == 1):
+                res_value = 50 if (self.axe_list_ennemy[i][0] == 3) else 45
                 if (res_value == 50):
                     return (res_value, i)
                 res_axe = i
@@ -335,6 +335,7 @@ class Algo:
     def defense_fourth_rule(self, mp: Game_Map, coord: list[int], direction: int):
         final_coord = (0, 0)
         tmp_size = 0
+        # print("defense_fourth_rule")
         if (direction == 1):
             if (self.axe_list_ennemy[1][2][0] == 1):
                 final_coord = (
@@ -388,6 +389,7 @@ class Algo:
         choosed_open_end = random.randint(0, 7)
         final_coord = (0, 0)
 
+        # print("lowest_defense_rule")
         if (choosed_open_end == 0):
             final_coord = (coord[0], coord[1] - 1)
         if (choosed_open_end == 1):
@@ -421,6 +423,7 @@ class Algo:
 
     def attack_first_rule(self, mp: Game_Map, coord: list[int], direction: int):
         final_coord = (0, 0)
+        # print("attack_first_rule")
         if (direction == 0):
             final_coord = (coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O')[0], coord[1])
         elif (direction == 1):
@@ -449,6 +452,7 @@ class Algo:
     def attack_third_rule(self, mp: Game_Map, coord: list[int], direction: int):
         final_coord = (0, 0)
         tmp_size = 0
+        # print("attack_third_rule")
         if (direction == 0):
             if (self.axe_list_user[0][2][0] == 1):
                 final_coord = (coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O')[0], coord[1])
@@ -524,7 +528,7 @@ class Algo:
 
 
     def check_attack_fourth_rule(self, mp: Game_Map, coord: list[int], actual_value: list[int, int]) -> list[int, int]:
-        if (actual_value[0] == 65):
+        if (actual_value[0] >= 65):
             return (actual_value)
         for i in range(len(self.axe_list_user)):
             if ((self.axe_list_user[i][0] == 3 and self.axe_list_user[i][1] == 2)
@@ -536,6 +540,7 @@ class Algo:
     def attack_fourth_rule(self, mp: Game_Map, coord: list[int], direction: int):
         final_coord = (0, 0)
         tmp_size = 0
+        # print("attack_fourth_rule")
         if (direction == 1):
             if (self.axe_list_user[1][2][0] == 1):
                 final_coord = (coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O')[0])
@@ -607,15 +612,22 @@ class Algo:
             self.get_current_state(mp, last_action_user, "O")
 
             if fourth_third_bigger_rules(mp) == "Found":
+                # print("move ashwin")
                 return
+            curr_value = self.check_attack_first_rule(curr_value)
+            curr_value = self.check_attack_third_rule(curr_value)
+            if (curr_value[0] >= 110):
+                if (curr_value[0] == 110):
+                        self.attack_first_rule(mp, last_action_user, curr_value[1])
+                if (curr_value[0] == 130):
+                    self.attack_third_rule(mp, last_action_user, curr_value[1])
+                return
+            curr_value = self.check_attack_fourth_rule(mp, last_action_user, curr_value)
             curr_value = self.check_defense_third_rule(curr_value)
             curr_value = self.check_defense_fourth_rule(curr_value)
             curr_value = self.check_lowest_defense_rule(
                 mp, last_action_ennemy, curr_value)
 
-            curr_value = self.check_attack_first_rule(curr_value)
-            curr_value = self.check_attack_third_rule(curr_value)
-            curr_value = self.check_attack_fourth_rule(mp, last_action_user, curr_value)
 
             if (curr_value[0] == 55 or curr_value[0] == 60):
                 self.defense_third_rule(
@@ -628,12 +640,8 @@ class Algo:
                     mp, last_action_ennemy)
             elif (curr_value[0] == 65):
                 self.attack_fourth_rule(mp, last_action_user, curr_value[1])
-            elif (curr_value[0] >= 110):
-                if (curr_value[0] == 110):
-                    self.attack_first_rule(mp, last_action_user, curr_value[1])
-                if (curr_value[0] == 130):
-                    self.attack_third_rule(mp, last_action_user, curr_value[1])
             else:
+                # print("random move")
                 mp.add_entity(2, x1, y1)
                 print(str(x1) + "," + str(y1), flush=True)
 
