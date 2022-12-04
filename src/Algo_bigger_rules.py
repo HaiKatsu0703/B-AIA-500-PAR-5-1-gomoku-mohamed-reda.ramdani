@@ -153,69 +153,85 @@ def fourth_third_bigger_rules(mp):
 
 
     #####
-    if (add_x >= add_y and add_x == 3):
+    if ((add_x >= add_y and add_x >= 3) and add_x > add_diag_pos and add_x > add_diag_neg):
         if check_in_range(mp, x - res_x[0] - 1) == 0 and mp.check_empty(x - res_x[0] - 1, y) == 0:
             mp.add_entity(2, x - res_x[0] - 1, y)
+            print(str(x - res_x[0] - 1) + "," + str(y), flush=True)
             return "Found"
         elif check_in_range(mp, x + res_x[1] + 1) == 0 and mp.check_empty(x + res_x[1] + 1, y) == 0:
             mp.add_entity(2, x + res_x[1] + 1, y)
+            print(str(x + res_x[1] + 1) + "," + str(y), flush=True)
             return "Found"
-    elif add_x < add_y and add_y == 3:
+    elif add_x <= add_y and add_y >= 3 and add_x > add_diag_pos and add_x > add_diag_neg:
         if check_in_range(mp, y - res_y[0] - 1) == 0 and mp.check_empty(x, y - res_y[0] - 1) == 0:
             mp.add_entity(2, x, y - res_y[0] - 1)
+            print(str(x) + "," + str(y - res_y[0] - 1), flush=True)
             return "Found"
         elif check_in_range(mp, y + res_y[1] + 1) == 0 and mp.check_empty(x, y + res_y[1] + 1) == 0:
             mp.add_entity(2, x, y + res_y[1] + 1)
+            print(str(x) + "," + str(y + res_y[1] + 1), flush=True)
             return "Found"
     
-    if add_diag_pos >= add_diag_neg and add_diag_pos == 3:
+    if add_diag_pos >= add_diag_neg and add_diag_pos >= 3:
         if check_in_range(mp, x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1) == 0 and mp.check_empty(x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1) == 0:
             mp.add_entity(2, x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1)
+            print(str(x - res_diag_pos[0] - 1) + "," + str(y - res_diag_pos[0] - 1), flush=True)
             return "Found"
         elif check_in_range(mp, x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1) == 0 and mp.check_empty(x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1) == 0:
             mp.add_entity(2, x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1)
+            print(str(x + res_diag_pos[1] + 1) + "," + str(y + res_diag_pos[1] + 1), flush=True)
             return "Found"
-    if add_diag_pos < add_diag_neg and add_diag_neg == 3:
+    if add_diag_pos <= add_diag_neg and add_diag_neg >= 3:
         if check_in_range(mp, x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1) == 0 and mp.check_empty(x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1) == 0:
             mp.add_entity(2, x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1)
+            print(str(x - res_diag_neg[0] - 1) + "," + str(y + res_diag_neg[0] + 1), flush=True)
             return "Found"
         elif check_in_range(mp, x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1) == 0 and mp.check_empty(x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1) == 0:
             mp.add_entity(2, x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1)
+            print(str(x + res_diag_neg[1] + 1) + "," + str(y - res_diag_neg[1] - 1), flush=True)
             return "Found"
     ######
     if (add_x_left >= add_x_right and add_x_left >= 4):
         if check_in_range(mp, x - res_x[0] - 1) == 0 and mp.check_empty(x - res_x[0] - 1, y) == 0:
             mp.add_entity(2, x - res_x[0] - 1, y)
+            print(str(x - res_x[0] - 1) + "," + str(y), flush=True)
             return "Found"
-    if add_x_left < add_x_right and add_x_right >= 4:
+    if add_x_left <= add_x_right and add_x_right >= 4:
         if check_in_range(mp, x + res_x[1] + 1) == 0 and mp.check_empty(x + res_x[1] + 1, y) == 0:
             mp.add_entity(2, x + res_x[1] + 1, y)
+            print(str(x + res_x[1] + 1) + "," + str(y), flush=True)
             return "Found"
 
     if (add_y_up >= add_y_down and add_y_up >= 4):
         if check_in_range(mp, y - res_y[0] - 1) == 0 and mp.check_empty(x, y - res_y[0] - 1) == 0:
             mp.add_entity(2, x, y - res_y[0] - 1)
+            print(str(x) + "," + str(y - res_y[0] - 1), flush=True)
             return "Found"
-    if (add_y_up < add_y_down and add_y_down >= 4):
+    if (add_y_up <= add_y_down and add_y_down >= 4):
         if check_in_range(mp, y + res_y[1] + 1) == 0 and mp.check_empty(x, y + res_y[1] + 1) == 0:
             mp.add_entity(2, x, y + res_y[1] + 1)
+            print(str(x) + "," + str(y + res_y[1] + 1), flush=True)
             return "Found"
     
     if (add_diag_pos_1 >= add_diag_pos_2 and add_diag_pos_1 >= 4):
         if check_in_range(mp, x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1) == 0 and mp.check_empty(x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1) == 0:
             mp.add_entity(2, x - res_diag_pos[0] - 1, y - res_diag_pos[0] - 1)
+            print(str(x - res_diag_pos[0] - 1) + "," + str(y - res_diag_pos[0] - 1), flush=True)
             return "Found"
-    if (add_diag_pos_1 < add_diag_pos_2 and add_diag_pos_2 >= 4):
+    if (add_diag_pos_1 <= add_diag_pos_2 and add_diag_pos_2 >= 4):
         if check_in_range(mp, x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1) == 0 and mp.check_empty(x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1) == 0:
             mp.add_entity(2, x + res_diag_pos[1] + 1, y + res_diag_pos[1] + 1)
+            print(str(x + res_diag_pos[1] + 1) + "," + str(y + res_diag_pos[1] + 1), flush=True)
             return "Found"
     
     if (add_diag_neg_1 >= add_diag_neg_2 and add_diag_neg_1 >= 4):
         if check_in_range(mp, x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1) == 0 and mp.check_empty(x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1) == 0:
             mp.add_entity(2, x - res_diag_neg[0] - 1, y + res_diag_neg[0] + 1)
+            print(str(x - res_diag_neg[0] - 1) + "," + str(y + res_diag_neg[0] + 1), flush=True)
             return "Found"
-    if (add_diag_neg_1 < add_diag_neg_2 and add_diag_neg_2 >= 4):
+    if (add_diag_neg_1 <= add_diag_neg_2 and add_diag_neg_2 >= 4):
         if check_in_range(mp, x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1) == 0 and mp.check_empty(x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1) == 0:
             mp.add_entity(2, x + res_diag_neg[1] + 1, y - res_diag_neg[1] - 1)
+            print(str(x + res_diag_neg[1] + 1) + "," + str(y - res_diag_neg[1] - 1), flush=True)
             return "Found"
     return "Nothing"

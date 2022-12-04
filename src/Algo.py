@@ -288,7 +288,7 @@ class Algo:
 
     def defense_third_rule(self, mp: Game_Map, coord: list[int], direction: int):
         final_coord = (0, 0)
-        print("defense_third_rule")
+        #print("defense_third_rule")
         if (direction == 1):
             final_coord = (
                 coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'X')[0])
