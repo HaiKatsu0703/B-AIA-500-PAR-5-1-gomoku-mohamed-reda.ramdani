@@ -5,8 +5,9 @@
 ## Commands
 ##
 
-from src.Map import *
-from src.Algo import *
+import sys
+from Map import *
+from Algo import *
 
 class Command_handler:
     def __init__(self):
@@ -31,17 +32,29 @@ class Command_handler:
             self.mp.create_map(20)
             print("OK", flush=True)
             return
-        print("Size must be between 5 and 20", flush=True)
+        print("ERROR", flush=True)
 
     def Turn_command(self, argv):
+        if argv[1].find(',') == False or len(argv) != 2:
+            print("ERROR", flush=True)
+            return 1
+        if (argv[1].split(',')[0].isnumeric() == False or argv[1].split(',')[1].isnumeric() == False):
+            print("ERROR", flush=True)
+            return 1
+
         x = int(argv[1].split(',')[0])
         y = int(argv[1].split(',')[1])
+        
+        if x > self.mp.map_size or y >= self.mp.map_size or x < 0 or y < 0:
+            print("ERROR", flush=True)
+            return 1
 
         if self.mp.check_empty(x, y) == 0:
-            self.mp.add_entity(1, int(argv[1].split(',')[0]), int(argv[1].split(',')[1]))
+            self.mp.add_entity(1, x, y)
             self.algo.move(self.mp)
         else:
-            print("Already played on this position")
+            print("ERROR", flush=True)
+            return 1
 
     def Begin_command(self, argv):
         self.algo.move(self.mp)

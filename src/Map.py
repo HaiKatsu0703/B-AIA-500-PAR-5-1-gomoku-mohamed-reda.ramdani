@@ -38,6 +38,13 @@ class Game_Map():
             self.add_to_log(2, x, y)
     
     def print_map(self):
+        print(end='  ')
+        for i in range (len(self.map)):
+            if i >= 10:
+                print(i, end='   ')    
+            else:
+                print(i, end='    ')
+        print()
         for i in range (len(self.map)):
             print(self.map[i], i, flush=True)
 
