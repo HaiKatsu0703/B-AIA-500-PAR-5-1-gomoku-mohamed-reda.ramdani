@@ -411,15 +411,15 @@ class Algo:
         for i in range(len(self.axe_list_user)):
             if (self.axe_list_user[i][0] == 4 and self.axe_list_user[i][1] == 2):
                 return (110, i)
-            return (actual_value)
+        return (actual_value)
 
 
     def attack_first_rule(self, mp: Game_Map, coord: list[int], direction: int):
         final_coord = (0, 0)
-        if (direction == 1):
-            final_coord = (coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O')[0])
-        elif (direction == 0):
+        if (direction == 0):
             final_coord = (coord[0] - self.get_row_direction_status(mp, coord, Direction.W, 'O')[0], coord[1])
+        elif (direction == 1):
+            final_coord = (coord[0], coord[1] - self.get_row_direction_status(mp, coord, Direction.N, 'O')[0])
         elif (direction == 2):
             se_row = self.get_row_direction_status(mp, coord, Direction.SE, 'O')[0]
             final_coord = (coord[0] + se_row, coord[1] + se_row)
@@ -482,8 +482,8 @@ class Algo:
 
             # ADD HERE
             curr_value = self.check_attack_first_rule(curr_value)
-            curr_value = self.check_attack_third_rule(curr_value)
-            curr_value = self.check_attack_fourth_rule(mp, last_action_user, curr_value)
+            # curr_value = self.check_attack_third_rule(curr_value)
+            # curr_value = self.check_attack_fourth_rule(mp, last_action_user, curr_value)
             #---
 
             if (curr_value[0] == 55 or curr_value[0] == 60):
@@ -496,11 +496,10 @@ class Algo:
                 self.lowest_defense_rule(
                     mp, last_action_ennemy)
             # ADD HERE
-            elif (curr_value[0] == 65):
-                self.attack_fourth_rule(
-                    mp, last_action_user, curr_value[1])
-            elif (curr_value[0] == 110):
-                print("attack_first_rule")
+            #elif (curr_value[0] == 65):
+            #    self.attack_fourth_rule(
+            #        mp, last_action_user, curr_value[1])
+            elif (curr_value[0] >= 110):
                 self.attack_first_rule(mp, last_action_user, curr_value[1])
             # ---
             else:
